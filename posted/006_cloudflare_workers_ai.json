@@ -1,0 +1,131 @@
+{
+  "topic": "Cloudflare Workers AI Free Tier (10,000 free neurons daily, 00:00 UTC reset, hard cap)",
+  "pillar": "Free AI API",
+  "hook_formula": "#3 Nobody Tells You",
+  "badge_prefix": "EDGE AI",
+  "music": "ambient_deep",
+  "keywords": [
+    "cloudflare workers ai",
+    "free ai api",
+    "student developer tools"
+  ],
+  "caption": "Save this free AI API before paying monthly GPU bills.\n\nNobody talks about Cloudflare Workers AI for student developer tools: every account gets 10,000 free neurons daily at $0, resetting at 00:00 UTC.\n\nYou can run open-weight Llama, Qwen, DeepSeek, or Whisper models on global edge GPUs, and the Free plan hard-stops at 10,000 neurons so you won't get surprise bills.\n\n#cloudflare #freeai #webdev",
+  "beats": [
+    {
+      "dur": 2.9,
+      "card": "10,000 NEURONS DAILY",
+      "caption": "Nobody tells you Cloudflare gives 10,000 neurons daily.",
+      "mood": "hook",
+      "visual": {
+        "type": "metric",
+        "value": "10K",
+        "label": "FREE NEURONS EVERY DAY"
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "NO CARD REQUIRED",
+      "caption": "At $0 cost.",
+      "mood": "rise",
+      "visual": {
+        "type": "comparison",
+        "left_title": "GPU SERVER",
+        "left_val": "$20+/mo",
+        "right_title": "WORKERS AI",
+        "right_val": "$0"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "LLAMA + QWEN + WHISPER",
+      "caption": "Run hosted Llama, Qwen, DeepSeek, and Whisper on edge GPUs.",
+      "mood": "rise",
+      "visual": {
+        "type": "terminal",
+        "title": "workers-ai ~ zsh",
+        "lines": [
+          "$ wrangler deploy ai-worker",
+          "-> models: Llama / Qwen / Whisper",
+          "-> 10,000 neurons/day free"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "RESETS AT MIDNIGHT",
+      "caption": "Resets midnight UTC.",
+      "mood": "cool",
+      "visual": {
+        "type": "metric",
+        "value": "00:00",
+        "label": "DAILY UTC RESET"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "ZERO SURPRISE BILLS",
+      "caption": "On Workers Free, requests hard-stop at 10,000 so you're safe.",
+      "mood": "hero",
+      "visual": {
+        "type": "ui_steps",
+        "title": "Free Tier Safety",
+        "steps": [
+          "1. Hosted models use neurons",
+          "2. Hard stop at 10,000/day",
+          "3. $0 surprise charges"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "WATCH PROXIED KEYS",
+      "caption": "Mind proxied models.",
+      "mood": "dark",
+      "visual": {
+        "type": "comparison",
+        "left_title": "PROXIED API",
+        "left_val": "PAID",
+        "right_title": "HOSTED MODEL",
+        "right_val": "FREE"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "STICK TO HOSTED",
+      "caption": "Proxied OpenAI calls bill normally, while hosted models stay free.",
+      "mood": "cool",
+      "visual": {
+        "type": "terminal",
+        "title": "binding ~ wrangler.toml",
+        "lines": [
+          "[ai]",
+          "binding = \"AI\"",
+          "-> @cf/meta/llama-3.1-8b-instruct"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "ZERO CARD BILLS",
+      "caption": "Zero card risk.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "$0",
+        "label": "HARD DAILY CAP"
+      }
+    },
+    {
+      "dur": 2.9,
+      "card": "SAVE THIS FREE API",
+      "caption": "Save this for 10,000 free daily neurons.",
+      "mood": "loop",
+      "visual": {
+        "type": "metric",
+        "value": "10,000",
+        "label": "WORKERS AI FREE TIER"
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "topic": "Ollama + Continue in VS Code ($0 offline local coding AI with qwen2.5-coder)",
+  "pillar": "Alternative",
+  "hook_formula": "#4 The Replacement",
+  "badge_prefix": "LOCAL AI",
+  "music": "chill_lofi",
+  "keywords": [
+    "ollama vs code",
+    "free copilot alternative",
+    "local ai coding"
+  ],
+  "caption": "Save this free Copilot alternative if you want zero subscriptions.\n\nRunning Ollama plus the Continue extension in VS Code replaces $20/month coding apps for $0. Pull qwen2.5-coder:7b for chat and 1.5b for fast tab autocomplete.\n\nIf you've got 16GB RAM, you get local AI coding with zero rate limits, full offline mode, and zero code leaving your laptop.\n\n#ollama #vscode #opensource",
+  "beats": [
+    {
+      "dur": 2.9,
+      "card": "FREE COPILOT REPLACEMENT",
+      "caption": "Ollama replaced my $20 coding tool for $0.",
+      "mood": "hook",
+      "visual": {
+        "type": "comparison",
+        "left_title": "CLOUD SUB",
+        "left_val": "$20/mo",
+        "right_title": "OLLAMA + VS CODE",
+        "right_val": "$0"
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "100% OFFLINE LOCAL",
+      "caption": "Zero cloud bills.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "0",
+        "label": "MONTHLY API FEES"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "PULL TWO MODELS",
+      "caption": "Install Ollama, then pull Qwen 7b plus 1.5b locally.",
+      "mood": "cool",
+      "visual": {
+        "type": "terminal",
+        "title": "ollama ~ zsh",
+        "lines": [
+          "$ ollama pull qwen2.5-coder:7b",
+          "$ ollama pull qwen2.5-coder:1.5b",
+          "-> local models ready"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "ADD CONTINUE EXTENSION",
+      "caption": "Install Continue next.",
+      "mood": "rise",
+      "visual": {
+        "type": "ui_steps",
+        "title": "VS Code Setup",
+        "steps": [
+          "1. Install Ollama",
+          "2. Install Continue Ext",
+          "3. Select ollama in config"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "TAB AUTOCOMPLETE FREE",
+      "caption": "Point Continue inside VS Code to Ollama for instant inline edits.",
+      "mood": "hero",
+      "visual": {
+        "type": "terminal",
+        "title": "~/.continue/config.yaml",
+        "lines": [
+          "provider: ollama",
+          "model: qwen2.5-coder:1.5b",
+          "-> tab autocomplete active"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "CHECK YOUR RAM",
+      "caption": "Check 16GB RAM.",
+      "mood": "flat",
+      "visual": {
+        "type": "metric",
+        "value": "16GB",
+        "label": "IDEAL RAM FOR 7B"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "SET CONTEXT TO 2048",
+      "caption": "If 8GB RAM lags, you can drop contextLength down to 2048.",
+      "mood": "cool",
+      "visual": {
+        "type": "ui_steps",
+        "title": "8GB RAM Fix",
+        "steps": [
+          "defaultCompletionOptions:",
+          "  contextLength: 2048",
+          "-> smooth local speed"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "CODE STAYS PRIVATE",
+      "caption": "It's completely private.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "100%",
+        "label": "LOCAL PRIVACY"
+      }
+    },
+    {
+      "dur": 2.9,
+      "card": "SAVE THIS $0 SETUP",
+      "caption": "Save this before paying $20 monthly again.",
+      "mood": "loop",
+      "visual": {
+        "type": "metric",
+        "value": "$0",
+        "label": "OLLAMA + CONTINUE"
+      }
+    }
+  ]
+}

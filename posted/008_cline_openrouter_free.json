@@ -1,0 +1,134 @@
+{
+  "topic": "Cline VS Code open-source agent + OpenRouter :free models + MCP",
+  "pillar": "Teach / Dev Workflow",
+  "hook_formula": "#9 The Steal",
+  "badge_prefix": "AI AGENT",
+  "music": "tech_pulse",
+  "keywords": [
+    "cline vs code",
+    "free ai coding agent",
+    "openrouter free"
+  ],
+  "caption": "Save this free AI coding agent setup before paying $20/month in VS Code.\n\nIf you're using Cline VS Code, steal this $0 stack: connect OpenRouter free models (:free) and you'll get 20 RPM plus 50 daily calls without a subscription.\n\nUse Plan Mode first so Cline doesn't touch your code yet, then switch to Act Mode and wire MCP servers directly.\n\n#cline #vscode #aitools",
+  "beats": [
+    {
+      "dur": 2.9,
+      "card": "STEAL THIS $0 AGENT",
+      "caption": "Steal this $0 AI agent in VS Code.",
+      "mood": "hook",
+      "visual": {
+        "type": "comparison",
+        "left_title": "PAID AGENT",
+        "left_val": "$20/mo",
+        "right_title": "CLINE + :FREE",
+        "right_val": "$0"
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "OPEN SOURCE EXTENSION",
+      "caption": "It's open source.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "BYOK",
+        "label": "APACHE 2.0 AGENT"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "WIRE OPENROUTER :FREE",
+      "caption": "Install Cline inside VS Code and pick OpenRouter:free models today.",
+      "mood": "cool",
+      "visual": {
+        "type": "ui_steps",
+        "title": "Cline Settings",
+        "steps": [
+          "1. Install Cline in VS Code",
+          "2. Provider -> OpenRouter",
+          "3. Pick a :free model"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "50 FREE RUNS DAILY",
+      "caption": "You'll pay $0.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "20 RPM",
+        "label": "50 FREE CALLS / DAY"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "PLAN BEFORE ACTING",
+      "caption": "Start inside Plan Mode so Cline never touches your files prematurely.",
+      "mood": "hero",
+      "visual": {
+        "type": "terminal",
+        "title": "cline ~ plan mode",
+        "lines": [
+          "[PLAN] scanning 14 files...",
+          "-> step 1: fix auth guard",
+          "-> awaiting your approval"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "HUMAN IN CONTROL",
+      "caption": "You approve edits.",
+      "mood": "flat",
+      "visual": {
+        "type": "ui_steps",
+        "title": "Permissions",
+        "steps": [
+          "[x] Approve file diff",
+          "[x] Approve shell run",
+          "[x] Native MCP tools"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "HOOK UP MCP SERVERS",
+      "caption": "Add free MCP tools in config so Cline reads live docs.",
+      "mood": "cool",
+      "visual": {
+        "type": "terminal",
+        "title": "mcp.json",
+        "lines": [
+          "\"mcpServers\": {",
+          "  \"context7\": \"npx ctx7\"",
+          "}"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "ZERO HIDDEN FEES",
+      "caption": "Zero hidden fees.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "$0",
+        "label": "ZERO SUBSCRIPTION"
+      }
+    },
+    {
+      "dur": 2.9,
+      "card": "SAVE THIS VS CODE AGENT",
+      "caption": "Save this $0 AI agent for VS Code.",
+      "mood": "loop",
+      "visual": {
+        "type": "metric",
+        "value": "CLINE",
+        "label": "SAVE FOR VS CODE"
+      }
+    }
+  ]
+}

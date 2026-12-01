@@ -1,0 +1,138 @@
+{
+  "topic": "Context7 MCP (@upstash/context7-mcp) for live docs in VS Code/Cursor/Claude",
+  "pillar": "API/MCP Workflow",
+  "hook_formula": "#7 Wrong Way, Right Way",
+  "badge_prefix": "MCP TOOL",
+  "music": "tech_pulse",
+  "keywords": [
+    "context7 mcp",
+    "free mcp server",
+    "ai coding tools"
+  ],
+  "caption": "Save this free MCP server before your AI writes broken Next.js code.\n\nIf you're tired of AI coding tools guessing old APIs, Context7 MCP fixes it at $0. One command pulls live, version-specific docs straight into Cursor, Windsurf, or Claude.\n\nRun npx ctx7 setup in your terminal, then add 'use context7' to your prompt so you don't waste hours debugging stale snippets.\n\n#mcp #aitools #webdev",
+  "beats": [
+    {
+      "dur": 2.9,
+      "card": "STOP OLD AI CODE",
+      "caption": "You're reading 2023 docs, stop.",
+      "mood": "hook",
+      "visual": {
+        "type": "terminal",
+        "title": "buggy-output ~ zsh",
+        "lines": [
+          "$ npm run build",
+          "Error: deprecated API in v15",
+          "-> AI guessed 2023 docs"
+        ]
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "MODELS USE STALE DOCS",
+      "caption": "Most coding models still guess deprecated APIs from old training data.",
+      "mood": "dark",
+      "visual": {
+        "type": "comparison",
+        "left_title": "TRAINING DATA",
+        "left_val": "OLD",
+        "right_title": "LIVE DOCS",
+        "right_val": "NEW"
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "BROKEN BUILDS HURT",
+      "caption": "It wastes hours.",
+      "mood": "dark",
+      "visual": {
+        "type": "metric",
+        "value": "0",
+        "label": "WASTED DEBUG HOURS"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "CONTEXT7 MCP IS FREE",
+      "caption": "Context7 MCP pulls live official docs straight into your code editor.",
+      "mood": "rise",
+      "visual": {
+        "type": "terminal",
+        "title": "context7-mcp ~ zsh",
+        "lines": [
+          "$ npx ctx7 setup",
+          "-> linked Cursor + Claude",
+          "-> live docs ready ($0)"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "COSTS $0 TOTAL",
+      "caption": "It's completely free.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "$0",
+        "label": "OPEN SOURCE MCP"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "ONE SETUP COMMAND",
+      "caption": "Just run npx ctx7 setup inside Node 22 on your machine.",
+      "mood": "cool",
+      "visual": {
+        "type": "ui_steps",
+        "title": "Context7 Setup",
+        "steps": [
+          "1. Run npx ctx7 setup",
+          "2. Pick Cursor or Claude",
+          "3. Add 'use context7'"
+        ],
+        "active": 0
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "ONE PHRASE TRIGGER",
+      "caption": "Add two words.",
+      "mood": "cool",
+      "visual": {
+        "type": "ui_steps",
+        "title": "Context7 Setup",
+        "steps": [
+          "1. Run npx ctx7 setup",
+          "2. Pick Cursor or Claude",
+          "3. Add 'use context7'"
+        ],
+        "active": 2
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "JUST SAY USE CONTEXT7",
+      "caption": "Always end your prompt with use context7 for current working code.",
+      "mood": "hero",
+      "visual": {
+        "type": "terminal",
+        "title": "prompt ~ cursor",
+        "lines": [
+          "Build auth proxy. use context7",
+          "-> fetched official v15 docs",
+          "-> 200 OK build passed"
+        ]
+      }
+    },
+    {
+      "dur": 2.9,
+      "card": "SAVE THIS MCP SETUP",
+      "caption": "Save this before coding with 2023 docs.",
+      "mood": "loop",
+      "visual": {
+        "type": "metric",
+        "value": "CTX7",
+        "label": "SAVE FOR YOUR EDITOR"
+      }
+    }
+  ]
+}

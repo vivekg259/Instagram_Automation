@@ -1,0 +1,131 @@
+{
+  "topic": "Gemini CLI personal login deprecation -> use free Google AI Studio API key (250 RPD)",
+  "pillar": "Opinion / Update",
+  "hook_formula": "#10 If This, Then Watch",
+  "badge_prefix": "CLI FIX",
+  "music": "ambient_deep",
+  "keywords": [
+    "gemini cli free",
+    "google ai studio key",
+    "free terminal ai"
+  ],
+  "caption": "Save this fix if your Gemini CLI free Google sign-in stopped working.\n\nHere's the catch. Google deprecated personal Google logins inside standard Gemini CLI, so you'll want a free Google AI Studio key for free terminal AI.\n\nYou get around 250 Flash requests daily per project at $0, resetting at midnight Pacific Time. Keep one key per project.\n\n#geminicli #googleaistudio #devtools",
+  "beats": [
+    {
+      "dur": 2.9,
+      "card": "GEMINI CLI BROKE?",
+      "caption": "If your Gemini CLI broke, watch this fix.",
+      "mood": "hook",
+      "visual": {
+        "type": "terminal",
+        "title": "gemini-cli ~ zsh",
+        "lines": [
+          "$ gemini",
+          "Auth deprecated for personal",
+          "-> switch to AI Studio key"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "PERSONAL LOGIN GONE",
+      "caption": "Google changed auth.",
+      "mood": "dark",
+      "visual": {
+        "type": "comparison",
+        "left_title": "OLD OAUTH",
+        "left_val": "GONE",
+        "right_title": "STUDIO KEY",
+        "right_val": "FREE"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "USE GOOGLE AI STUDIO",
+      "caption": "Grab your free Gemini API key straight from Google AI Studio.",
+      "mood": "rise",
+      "visual": {
+        "type": "ui_steps",
+        "title": "Quick Fix",
+        "steps": [
+          "1. Open Google AI Studio",
+          "2. Create 1 API key",
+          "3. Export GEMINI_API_KEY"
+        ],
+        "active": 1
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "FLASH STAYS FREE",
+      "caption": "Around 250 daily.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "250",
+        "label": "FLASH REQUESTS / DAY"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "RESETS MIDNIGHT PT",
+      "caption": "Free Flash models still reset every day at midnight Pacific Time.",
+      "mood": "cool",
+      "visual": {
+        "type": "metric",
+        "value": "00:00",
+        "label": "PACIFIC TIME RESET"
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "ONE KEY PER PROJECT",
+      "caption": "Don't duplicate keys.",
+      "mood": "flat",
+      "visual": {
+        "type": "comparison",
+        "left_title": "5 KEYS",
+        "left_val": "1 BUCKET",
+        "right_title": "1 PROJECT",
+        "right_val": "1 QUOTA"
+      }
+    },
+    {
+      "dur": 4.0,
+      "card": "EXPORT YOUR KEY",
+      "caption": "Export your API key inside your shell so Gemini CLI runs.",
+      "mood": "hero",
+      "visual": {
+        "type": "terminal",
+        "title": "~/.zshrc",
+        "lines": [
+          "export GEMINI_API_KEY=\"AIza...\"",
+          "$ gemini \"fix bug\"",
+          "-> 200 OK Flash active"
+        ]
+      }
+    },
+    {
+      "dur": 1.1,
+      "card": "ZERO SUBSCRIPTION",
+      "caption": "It's still $0.",
+      "mood": "rise",
+      "visual": {
+        "type": "metric",
+        "value": "$0",
+        "label": "NO SUBSCRIPTION NEEDED"
+      }
+    },
+    {
+      "dur": 2.9,
+      "card": "SAVE THIS CLI FIX",
+      "caption": "Save this before your Gemini CLI stops working.",
+      "mood": "loop",
+      "visual": {
+        "type": "metric",
+        "value": "$0",
+        "label": "AI STUDIO KEY FIX"
+      }
+    }
+  ]
+}
