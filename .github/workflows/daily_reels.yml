@@ -22,10 +22,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install FFmpeg and fonts
+      - name: Install FFmpeg, SoX, Cairo, and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core curl
+          sudo apt-get install -y ffmpeg sox libcairo2-dev pkg-config fonts-dejavu-core curl
           mkdir -p fonts
           curl -sSL -o fonts/BarlowSemiCondensed-Black.ttf https://github.com/jpt/barlow/raw/main/fonts/ttf/BarlowSemiCondensed-Black.ttf || true
           curl -sSL -o fonts/BarlowSemiCondensed-Medium.ttf https://github.com/jpt/barlow/raw/main/fonts/ttf/BarlowSemiCondensed-Medium.ttf || true
@@ -37,7 +37,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install Python packages
-        run: pip install --no-cache-dir Pillow edge-tts numpy
+        run: pip install --no-cache-dir Pillow edge-tts numpy pycairo
 
       - name: Run daily Reel pipeline
         env:

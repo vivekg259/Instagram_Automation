@@ -112,6 +112,8 @@ def main():
         ("tech_pulse.mp3", 104, [[60, 63, 67, 70], [56, 60, 63, 67], [53, 56, 60, 63], [55, 58, 62, 65]], [36, 44, 41, 43], 1.733),
         # Deep focus ambient (Em9 - Cmaj7 - Gmaj7 - D6)
         ("ambient_deep.mp3", 76, [[52, 55, 59, 66], [48, 52, 55, 59], [55, 59, 62, 66], [50, 54, 57, 59]], [40, 36, 43, 38], 1.267),
+        # Bright uplifting major-key tech (Cmaj7 - Gmaj7 - Am7 - Fmaj7)
+        ("bright_tech.mp3", 108, [[60, 64, 67, 71], [55, 59, 62, 66], [57, 60, 64, 67], [53, 57, 60, 64]], [48, 43, 45, 41], 1.8),
     ]
     for name, bpm, chords, bass, pulse in tracks:
         path = os.path.join(MUSIC_DIR, name)

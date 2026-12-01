@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Video Engine v3 (Studio Edition): 1080x1920 30fps faceless Reel renderer.
+Video Engine v4 (Light Tech Studio Edition): 1080x1920 30fps Reel renderer.
 
-Features:
-  1. NumPy-accelerated gradients, grid backdrop, and smooth frame compositing
-  2. AI Voiceover via edge-tts (neural voices) + SoX broadcast compression
-  3. Sample-accurate transition SFX (impact, whoosh, click) synced to beats
-  4. Word-by-word karaoke captions from WordBoundary timestamps
-  5. Dynamic per-beat B-roll / mockup widgets (terminal, comparison, ui_steps,
-     metric gauge, or Pexels/Pixabay Ken-Burns B-roll) inside IG safe zone
-  6. Royalty-free background music mixed underneath voiceover + SFX
+Visual Identity:
+  - Light, bright, airy daylight canvas with vibrant tech accents
+  - Circuit-board wires, junction nodes, and animated data-pulse packets
+  - Crisp anti-aliased vector icons (rendered via PyCairo)
+  - Dynamic stage widgets: pipeline (connected nodes), terminal, comparison,
+    ui_steps, metric, and Ken-Burns B-roll
+  - Natural conversational AI voiceover (edge-tts + SoX warmth)
+  - Word-by-word karaoke captions + transition SFX + bright background music
 """
 
 import argparse
@@ -21,11 +21,17 @@ import random
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import urllib.request
 import wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+try:
+    import cairo
+except ImportError:
+    cairo = None
 
 try:
     import edge_tts
@@ -34,8 +40,8 @@ except ImportError:
 
 WIDTH, HEIGHT = 1080, 1920
 FPS = 30
-SAFE_LEFT = 90
-SAFE_RIGHT = 835
+SAFE_LEFT = 86
+SAFE_RIGHT = 838
 SAFE_TOP = 240
 MAX_TEXT_W = SAFE_RIGHT - SAFE_LEFT
 AUDIO_SR = 24000
@@ -45,22 +51,26 @@ LOCAL_FONTS = os.path.join(REPO_ROOT, "fonts")
 MUSIC_DIR = os.path.join(REPO_ROOT, "assets", "music")
 SFX_DIR = os.path.join(REPO_ROOT, "assets", "sfx")
 
-import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from fetch_broll import download_broll
 except Exception:
     download_broll = None
 
+# Bright daylight studio palettes: (bg_top, bg_bot, accent_primary, accent_secondary)
 MOOD_PALETTES = {
-    "hook": ((28, 12, 62), (98, 32, 138), (195, 115, 255)),
-    "cool": ((14, 18, 48), (38, 46, 108), (110, 165, 255)),
-    "dark": ((12, 12, 26), (28, 22, 54), (130, 115, 175)),
-    "rise": ((18, 16, 58), (68, 36, 132), (165, 130, 255)),
-    "flat": ((16, 18, 34), (34, 38, 66), (140, 155, 195)),
-    "hero": ((32, 14, 72), (110, 44, 156), (225, 155, 255)),
-    "loop": ((20, 12, 48), (65, 25, 105), (185, 115, 255)),
+    "hook": ((246, 250, 255), (222, 236, 255), (37, 99, 235),  (6, 182, 212)),
+    "cool": ((242, 251, 255), (218, 243, 255), (2, 132, 199),  (14, 165, 233)),
+    "rise": ((242, 253, 248), (214, 248, 232), (5, 150, 105),  (16, 185, 129)),
+    "dark": ((255, 248, 242), (255, 232, 214), (234, 88, 12),  (249, 115, 22)),
+    "flat": ((245, 246, 255), (226, 230, 255), (79, 70, 229),  (99, 102, 241)),
+    "hero": ((248, 245, 255), (232, 222, 255), (124, 58, 237), (236, 72, 153)),
+    "loop": ((244, 250, 255), (220, 240, 255), (37, 99, 235),  (16, 185, 129)),
 }
+
+INK_DARK = (15, 23, 42)       # #0F172A
+INK_MUTED = (100, 116, 139)   # #64748B
+INK_SOFT = (148, 163, 184)    # #94A3B8
 
 
 def load_font(candidates, size):
@@ -77,7 +87,7 @@ FONT_CARD = load_font([
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
     "/system/fonts/DroidSans-Bold.ttf",
-], 78)
+], 74)
 
 FONT_CAPTION = load_font([
     os.path.join(LOCAL_FONTS, "BarlowSemiCondensed-SemiBold.ttf"),
@@ -85,14 +95,14 @@ FONT_CAPTION = load_font([
     "/system/fonts/BarlowSemiCondensed-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/system/fonts/DroidSans-Bold.ttf",
-], 44)
+], 42)
 
 FONT_BADGE = load_font([
     os.path.join(LOCAL_FONTS, "BarlowSemiCondensed-SemiBold.ttf"),
     "/system/fonts/BarlowSemiCondensed-SemiBold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/system/fonts/DroidSans-Bold.ttf",
-], 28)
+], 26)
 
 FONT_MONO = load_font([
     "/system/fonts/DroidSansMono.ttf",
@@ -100,21 +110,21 @@ FONT_MONO = load_font([
     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
     os.path.join(LOCAL_FONTS, "BarlowSemiCondensed-Medium.ttf"),
-], 30)
+], 27)
 
 FONT_UI = load_font([
-    os.path.join(LOCAL_FONTS, "BarlowSemiCondensed-Medium.ttf"),
+    os.path.join(LOCAL_FONTS, "BarlowSemiCondensed-SemiBold.ttf"),
     "/system/fonts/BarlowSemiCondensed-Medium.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/system/fonts/DroidSans.ttf",
-], 34)
+], 32)
 
 FONT_METRIC = load_font([
     os.path.join(LOCAL_FONTS, "BarlowSemiCondensed-Black.ttf"),
     "/system/fonts/BarlowSemiCondensed-Black.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/system/fonts/DroidSans-Bold.ttf",
-], 112)
+], 108)
 
 
 def lerp(a, b, t):
@@ -146,41 +156,227 @@ def wrap_text(draw, text, font, max_w):
     return lines
 
 
-# Precomputed NumPy vertical interpolation weights for fast background rendering
+# ---------------------------------------------------------------------------
+# Fast NumPy Bright Background + Subtle Architectural Dot Grid
+# ---------------------------------------------------------------------------
+
 _GRAD_T = np.linspace(0.0, 1.0, HEIGHT, dtype=np.float32)[:, None, None]
 
+# Precompute subtle dot-grid mask once (every 48px)
+_DOT_MASK = np.zeros((HEIGHT, WIDTH), dtype=bool)
+_DOT_MASK[24::48, 24::48] = True
+_DOT_MASK[25::48, 24::48] = True
+_DOT_MASK[24::48, 25::48] = True
+_DOT_MASK[25::48, 25::48] = True
 
-def make_gradient_bg(top_col, bot_col):
+
+def make_bright_bg(top_col, bot_col, acc_col):
     c1 = np.array(top_col, dtype=np.float32)[None, None, :]
     c2 = np.array(bot_col, dtype=np.float32)[None, None, :]
     col = (c1 + (c2 - c1) * _GRAD_T).astype(np.uint8)
     arr = np.broadcast_to(col, (HEIGHT, WIDTH, 3)).copy()
+    # Blend subtle architectural grid dots
+    dot_col = (np.array(acc_col, dtype=np.float32) * 0.22 + np.array(top_col, dtype=np.float32) * 0.78).astype(np.uint8)
+    arr[_DOT_MASK] = dot_col
     alpha = np.full((HEIGHT, WIDTH, 1), 255, dtype=np.uint8)
     return Image.fromarray(np.concatenate([arr, alpha], axis=2), mode="RGBA")
 
 
-def make_glow_sprite(size=560):
+def make_glow_sprite(size=600):
     y, x = np.ogrid[:size, :size]
     cx = size / 2.0
     d2 = ((x - cx) / cx) ** 2 + ((y - cx) / cx) ** 2
-    val = np.where(d2 < 1.0, 255.0 * ((1.0 - np.minimum(d2, 1.0)) ** 2.2), 0.0)
+    val = np.where(d2 < 1.0, 255.0 * ((1.0 - np.minimum(d2, 1.0)) ** 2.0), 0.0)
     return Image.fromarray(val.astype(np.uint8), mode="L")
 
 
-GLOW_MASK = make_glow_sprite(560)
-
-
-def init_particles(count=55, seed=42):
-    rng = random.Random(seed)
-    return [
-        (rng.uniform(0, WIDTH), rng.uniform(0, HEIGHT),
-         rng.uniform(0.4, 1.5), rng.randint(2, 5), rng.uniform(0, 6.28))
-        for _ in range(count)
-    ]
+GLOW_MASK = make_glow_sprite(600)
 
 
 # ---------------------------------------------------------------------------
-# Voiceover & SFX Studio Audio Pipeline
+# Crisp Anti-Aliased Vector Icon Engine (PyCairo + Pillow Fallback)
+# ---------------------------------------------------------------------------
+
+_ICON_CACHE = {}
+
+
+def render_icon(name, color_rgb, size=64):
+    """Render a crisp anti-aliased vector icon as a Pillow RGBA Image."""
+    key = (name, color_rgb, size)
+    if key in _ICON_CACHE:
+        return _ICON_CACHE[key]
+
+    if cairo is None:
+        im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.ellipse([size * 0.15, size * 0.15, size * 0.85, size * 0.85], outline=color_rgb + (255,), width=4)
+        _ICON_CACHE[key] = im
+        return im
+
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    ctx = cairo.Context(surf)
+    ctx.scale(size / 24.0, size / 24.0)
+    r, g, b = [c / 255.0 for c in color_rgb]
+    ctx.set_source_rgba(r, g, b, 1.0)
+    ctx.set_line_width(2.0)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+
+    if name == "terminal":
+        ctx.rectangle(3, 4, 18, 16)
+        ctx.stroke()
+        ctx.move_to(7, 10)
+        ctx.line_to(10.5, 13)
+        ctx.line_to(7, 16)
+        ctx.stroke()
+        ctx.move_to(13, 16)
+        ctx.line_to(17, 16)
+        ctx.stroke()
+    elif name == "chip":
+        ctx.rectangle(6, 6, 12, 12)
+        ctx.stroke()
+        ctx.rectangle(9.5, 9.5, 5, 5)
+        ctx.fill()
+        for p in (9, 12, 15):
+            ctx.move_to(p, 2.5); ctx.line_to(p, 6)
+            ctx.move_to(p, 18); ctx.line_to(p, 21.5)
+            ctx.move_to(2.5, p); ctx.line_to(6, p)
+            ctx.move_to(18, p); ctx.line_to(21.5, p)
+        ctx.stroke()
+    elif name == "nodes":
+        ctx.move_to(6, 7); ctx.line_to(18, 12); ctx.line_to(6, 17)
+        ctx.move_to(6, 7); ctx.line_to(6, 17)
+        ctx.stroke()
+        for cx, cy in ((6, 7), (18, 12), (6, 17)):
+            ctx.arc(cx, cy, 2.8, 0, 2 * math.pi)
+            ctx.fill()
+    elif name == "cloud":
+        ctx.arc(9.5, 11.5, 4.5, math.pi * 0.75, math.pi * 1.95)
+        ctx.arc(15, 12, 4, math.pi * 1.3, math.pi * 0.45)
+        ctx.line_to(7.5, 16)
+        ctx.close_path()
+        ctx.stroke()
+        ctx.move_to(12, 19.5); ctx.line_to(12, 13.5)
+        ctx.move_to(9.5, 15.5); ctx.line_to(12, 13); ctx.line_to(14.5, 15.5)
+        ctx.stroke()
+    elif name == "bolt":
+        ctx.move_to(13.5, 2.5)
+        ctx.line_to(5.5, 13.5)
+        ctx.line_to(11.5, 13.5)
+        ctx.line_to(10.5, 21.5)
+        ctx.line_to(18.5, 10.5)
+        ctx.line_to(12.5, 10.5)
+        ctx.close_path()
+        ctx.fill()
+    elif name == "check":
+        ctx.arc(12, 12, 9, 0, 2 * math.pi)
+        ctx.stroke()
+        ctx.move_to(8, 12.2)
+        ctx.line_to(11, 15.2)
+        ctx.line_to(16.5, 9.2)
+        ctx.stroke()
+    elif name == "wallet":
+        ctx.rectangle(3, 6, 18, 13)
+        ctx.stroke()
+        ctx.move_to(3, 10); ctx.line_to(21, 10)
+        ctx.stroke()
+        ctx.arc(16.5, 14.5, 1.5, 0, 2 * math.pi)
+        ctx.fill()
+    else:  # sparkles
+        for cx, cy, sc in ((12, 11, 7.5), (18, 5, 3.0), (5.5, 17.5, 2.6)):
+            ctx.move_to(cx, cy - sc)
+            ctx.line_to(cx + sc * 0.28, cy - sc * 0.28)
+            ctx.line_to(cx + sc, cy)
+            ctx.line_to(cx + sc * 0.28, cy + sc * 0.28)
+            ctx.line_to(cx, cy + sc)
+            ctx.line_to(cx - sc * 0.28, cy + sc * 0.28)
+            ctx.line_to(cx - sc, cy)
+            ctx.line_to(cx - sc * 0.28, cy - sc * 0.28)
+            ctx.close_path()
+            ctx.fill()
+
+    buf = bytes(surf.get_data())
+    im = Image.frombuffer("RGBA", (size, size), buf, "raw", "BGRA", 0, 1).copy()
+    _ICON_CACHE[key] = im
+    return im
+
+
+def paste_icon_badge(canvas, icon_name, cx, cy, acc_col, badge_size=74, icon_size=40):
+    """Draw a bright white/tinted circular icon badge with soft shadow and crisp icon."""
+    draw = ImageDraw.Draw(canvas)
+    r = badge_size // 2
+    draw.ellipse([cx - r + 2, cy - r + 4, cx + r + 2, cy + r + 4], fill=(15, 23, 42, 22))
+    tint = tuple(int(c * 0.12 + 255 * 0.88) for c in acc_col)
+    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tint + (255,), outline=acc_col + (180,), width=3)
+    ic = render_icon(icon_name, acc_col, icon_size)
+    canvas.paste(ic, (cx - icon_size // 2, cy - icon_size // 2), ic)
+
+
+# ---------------------------------------------------------------------------
+# Tech Circuit Wires, Nodes & Traveling Signal Pulses
+# ---------------------------------------------------------------------------
+
+def _point_on_polyline(pts, prog):
+    segs = []
+    total = 0.0
+    for i in range(len(pts) - 1):
+        d = math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1])
+        segs.append((pts[i], pts[i + 1], d))
+        total += d
+    if total == 0:
+        return pts[0]
+    target = (prog % 1.0) * total
+    acc = 0.0
+    for p1, p2, d in segs:
+        if acc + d >= target:
+            frac = (target - acc) / max(1e-6, d)
+            return (p1[0] + (p2[0] - p1[0]) * frac, p1[1] + (p2[1] - p1[1]) * frac)
+        acc += d
+    return pts[-1]
+
+
+def draw_circuit_wires(draw, t, acc_col, acc2_col, caption_bottom_y):
+    """Draw PCB/node-graph wires connecting the UI components + animated pulses."""
+    wire_soft = acc_col + (75,)
+    wire_mid = acc_col + (135,)
+
+    traces = [
+        # Left bus rail feeding from top down to caption & timeline
+        ([(42, 160), (42, 370), (86, 370)], 0.35, acc_col),
+        ([(42, 370), (42, 720), (86, 720)], 0.45, acc2_col),
+        ([(42, 720), (42, 1140), (86, 1140)], 0.52, acc_col),
+        # Upper right subtle circuit branch (stays inside top/safe edge, clear of IG action rail)
+        ([(780, 268), (860, 268), (890, 298), (890, 480)], 0.38, acc2_col),
+        # Connector from Headline card bottom to Visual Stage top
+        ([(165, 515), (165, 558)], 0.8, acc_col),
+        ([(760, 515), (760, 558)], 0.8, acc2_col),
+        # Connector from Visual Stage bottom to Karaoke Caption box
+        ([(210, 882), (210, 955), (245, 990), (245, 1025)], 0.6, acc_col),
+        ([(710, 882), (710, 955), (675, 990), (675, 1025)], 0.6, acc2_col),
+        # Lower circuit wires from Caption box down to timeline bar
+        ([(460, caption_bottom_y), (460, 1392)], 0.7, acc_col),
+        ([(140, caption_bottom_y), (140, 1345), (185, 1392)], 0.48, acc2_col),
+        # Decorative bottom circuit grid lines below IG safe zone
+        ([(86, 1404), (86, 1490), (140, 1544), (580, 1544)], 0.3, acc_col),
+        ([(838, 1404), (838, 1465), (790, 1513), (380, 1513)], 0.33, acc2_col),
+    ]
+
+    for pts, speed, col in traces:
+        draw.line(pts, fill=wire_soft, width=3, joint="curve")
+        # Terminal pin rings at endpoints
+        for px, py in (pts[0], pts[-1]):
+            draw.ellipse([px - 6, py - 6, px + 6, py + 6], fill=(255, 255, 255, 240), outline=col + (210,), width=3)
+        # Animated signal pulse traveling along trace
+        pulse_x, pulse_y = _point_on_polyline(pts, t * speed)
+        draw.ellipse([pulse_x - 9, pulse_y - 9, pulse_x + 9, pulse_y + 9], fill=col + (75,))
+        draw.ellipse([pulse_x - 5, pulse_y - 5, pulse_x + 5, pulse_y + 5], fill=col + (255,))
+        # Subtle highlight segment
+        if len(pts) >= 2:
+            draw.line(pts[:2], fill=wire_mid, width=3)
+
+
+# ---------------------------------------------------------------------------
+# Voiceover & SFX Audio Pipeline (Natural Conversational Narration + Music)
 # ---------------------------------------------------------------------------
 
 async def _synth_clip(text, voice, rate, out_mp3):
@@ -243,7 +439,7 @@ def synthesize_voiceover(beats, voice, rate, tmp_dir):
         )
         pcm = open(raw_path, "rb").read()
         tts_dur = len(pcm) / (2 * AUDIO_SR)
-        dur = max(0.85, round(tts_dur + 0.16, 3))
+        dur = max(0.90, round(tts_dur + 0.18, 3))
         b["start"] = round(clock, 3)
         b["dur"] = dur
         b["word_timings"] = align_words(b["caption"].split(), boundaries, tts_dur)
@@ -264,12 +460,11 @@ def synthesize_voiceover(beats, voice, rate, tmp_dir):
         wf.setframerate(AUDIO_SR)
         wf.writeframes(b"".join(pcm_chunks))
 
-    # Apply studio voice compression + highpass via SoX when available
     if shutil.which("sox"):
         subprocess.run(
-            ["sox", raw_wav, mastered_wav, "highpass", "85",
-             "compand", "0.02,0.15", "6:-60,-40,-20,-12,-10,-6", "-3", "-90", "0.05",
-             "norm", "-1.5"],
+            ["sox", raw_wav, mastered_wav, "highpass", "80",
+             "compand", "0.02,0.18", "6:-60,-42,-22,-14,-10,-6", "-2", "-90", "0.05",
+             "norm", "-1.2"],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         return mastered_wav
@@ -290,7 +485,6 @@ def _load_sfx_pcm(sfx_name, tmp_dir):
 
 
 def build_sfx_track(beats, total_dur, tmp_dir):
-    """Assemble sample-accurate beat transition SFX track using NumPy."""
     n_total = int(round(total_dur * AUDIO_SR))
     mix = np.zeros(n_total, dtype=np.float32)
     cache = {}
@@ -301,14 +495,14 @@ def build_sfx_track(beats, total_dur, tmp_dir):
         mood = b.get("mood", "cool")
         vtype = (b.get("visual") or {}).get("type", "")
         sfx_name = b.get("sfx")
-        gain = 0.35
+        gain = 0.28
         if not sfx_name:
             if idx == 0 or mood == "hero":
-                sfx_name, gain = "impact", 0.38
-            elif vtype in ("ui_steps", "terminal"):
-                sfx_name, gain = "click", 0.28
+                sfx_name, gain = "impact", 0.30
+            elif vtype in ("ui_steps", "terminal", "pipeline"):
+                sfx_name, gain = "click", 0.25
             elif prev_mood and mood != prev_mood:
-                sfx_name, gain = "whoosh", 0.25
+                sfx_name, gain = "whoosh", 0.22
         prev_mood = mood
 
         if not sfx_name:
@@ -337,8 +531,29 @@ def build_sfx_track(beats, total_dur, tmp_dir):
 
 
 # ---------------------------------------------------------------------------
-# Dynamic Visual Stage Renderers (y=555..875, x=90..835)
+# Light Studio Stage Widgets (y=558..882, x=86..838) with Icons & Wires
 # ---------------------------------------------------------------------------
+
+def pick_beat_icon(beat):
+    if beat.get("icon"):
+        return beat["icon"]
+    vis = beat.get("visual") or {}
+    vt = vis.get("type", "")
+    txt = (beat.get("card", "") + " " + beat.get("caption", "")).lower()
+    if vt == "terminal":
+        return "terminal"
+    if vt == "pipeline":
+        return "nodes"
+    if vt == "ui_steps":
+        return "check"
+    if "$0" in txt or "free" in txt or "pay" in txt:
+        return "wallet"
+    if "cloud" in txt or "api" in txt:
+        return "cloud"
+    if "local" in txt or "chip" in txt or "ram" in txt:
+        return "chip"
+    return "bolt" if beat.get("mood") == "hook" else "sparkles"
+
 
 def infer_visual(beat):
     if "visual" in beat and isinstance(beat["visual"], dict):
@@ -346,6 +561,15 @@ def infer_visual(beat):
     card = beat["card"]
     cap = beat["caption"]
     mood = beat.get("mood", "cool")
+    if any(k in cap.lower() for k in ("mcp", "connect", "wire", "sync", "pipeline", "docs")):
+        return {
+            "type": "pipeline",
+            "nodes": [
+                {"icon": "terminal", "label": "YOUR IDE"},
+                {"icon": "nodes", "label": "MCP WIRE"},
+                {"icon": "cloud", "label": "LIVE DOCS"},
+            ],
+        }
     if any(k in cap.lower() for k in ("api", "curl", "endpoint", "token", "tpm", "413", "429", ":free", "model")):
         return {
             "type": "terminal",
@@ -377,97 +601,153 @@ def infer_visual(beat):
     return {"type": "metric", "value": "FREE", "label": card}
 
 
-def draw_terminal_visual(draw, box, vis, elapsed, dur, acc_col):
+def draw_card_frame(draw, box, acc_col, fill_rgb=(255, 255, 255), alpha=248):
     x1, y1, x2, y2 = box
-    draw.rounded_rectangle([x1, y1, x2, y2], radius=22, fill=(10, 12, 24, 215), outline=acc_col + (140,), width=2)
-    draw.rounded_rectangle([x1, y1, x2, y1 + 52], radius=22, fill=(22, 25, 44, 230))
-    draw.rectangle([x1, y1 + 30, x2, y1 + 52], fill=(22, 25, 44, 230))
-    for i, dot_col in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
-        cx, cy = x1 + 28 + i * 26, y1 + 26
-        draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=dot_col + (235,))
-    draw.text((x1 + 115, y1 + 12), vis.get("title", "terminal"), font=FONT_BADGE, fill=(180, 186, 215, 220))
+    # Soft studio elevation shadow
+    draw.rounded_rectangle([x1 + 4, y1 + 8, x2 + 4, y2 + 8], radius=24, fill=(15, 23, 42, 22))
+    draw.rounded_rectangle([x1, y1, x2, y2], radius=24, fill=fill_rgb + (alpha,), outline=acc_col + (155,), width=3)
 
-    lines = vis.get("lines", ["$ run free-tier", "status: 200 OK"])
+
+def draw_pipeline_visual(overlay, draw, box, vis, elapsed, dur, acc_col, acc2_col):
+    """3 connected icon nodes linked by animated data wires."""
+    x1, y1, x2, y2 = box
+    draw_card_frame(draw, box, acc_col)
+    draw.text((x1 + 28, y1 + 20), vis.get("title", "CONNECTED WORKFLOW"), font=FONT_BADGE, fill=acc_col + (240,))
+
+    nodes = vis.get("nodes", [
+        {"icon": "terminal", "label": "EDITOR"},
+        {"icon": "nodes", "label": "BRIDGE"},
+        {"icon": "cloud", "label": "AI API"},
+    ])[:3]
+
+    cy = (y1 + y2) // 2 + 12
+    xs = [x1 + 125, (x1 + x2) // 2, x2 - 125]
+
+    # Draw connecting wires between node centers BEFORE badges
+    for i in range(len(nodes) - 1):
+        wx1, wx2 = xs[i] + 46, xs[i + 1] - 46
+        draw.line([(wx1, cy), (wx2, cy)], fill=acc_col + (85,), width=5)
+        # Moving packet dot
+        p = ((elapsed * 1.4) + i * 0.45) % 1.0
+        px = lerp(wx1, wx2, p)
+        draw.ellipse([px - 10, cy - 10, px + 10, cy + 10], fill=acc2_col + (90,))
+        draw.ellipse([px - 6, cy - 6, px + 6, cy + 6], fill=acc_col + (255,))
+
+    for i, node in enumerate(nodes):
+        col = acc_col if i != 1 else acc2_col
+        paste_icon_badge(overlay, node.get("icon", "chip"), xs[i], cy, col, badge_size=92, icon_size=48)
+        lbl = node.get("label", "")
+        lw = draw.textbbox((0, 0), lbl, font=FONT_BADGE)[2]
+        draw.text((xs[i] - lw // 2, cy + 58), lbl, font=FONT_BADGE, fill=INK_DARK + (245,))
+
+
+def draw_terminal_visual(overlay, draw, box, vis, elapsed, dur, acc_col):
+    x1, y1, x2, y2 = box
+    draw_card_frame(draw, box, acc_col)
+    # Crisp light header + dark-slate inner code viewport for dev contrast
+    draw.text((x1 + 115, y1 + 15), vis.get("title", "terminal"), font=FONT_BADGE, fill=INK_MUTED + (240,))
+    for i, dot_col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
+        cx, cy = x1 + 32 + i * 26, y1 + 28
+        draw.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], fill=dot_col + (245,))
+
+    vx1, vy1, vx2, vy2 = x1 + 20, y1 + 54, x2 - 20, y2 - 20
+    draw.rounded_rectangle([vx1, vy1, vx2, vy2], radius=16, fill=(15, 23, 42, 250))
+
+    lines = vis.get("lines", ["$ run free-tier", "-> 200 OK"])
     all_text = "\n".join(lines)
     progress = min(1.0, elapsed / max(0.4, dur * 0.72))
     shown = all_text[:max(1, int(len(all_text) * progress))]
 
-    cur_y = y1 + 78
+    cur_y = vy1 + 22
     for ln in shown.split("\n"):
-        for wl in wrap_text(draw, ln, FONT_MONO, (x2 - x1) - 48):
-            col = (120, 240, 170, 245) if wl.startswith("->") or "200 OK" in wl else (235, 238, 255, 245)
+        for wl in wrap_text(draw, ln, FONT_MONO, (vx2 - vx1) - 36):
+            col = (52, 211, 153, 255) if wl.startswith("->") or "200 OK" in wl else (241, 245, 249, 255)
             if wl.startswith("$"):
-                col = acc_col + (255,)
-            draw.text((x1 + 24, cur_y), wl, font=FONT_MONO, fill=col)
-            cur_y += 40
-            if cur_y > y2 - 42:
+                col = (96, 165, 250, 255)
+            draw.text((vx1 + 20, cur_y), wl, font=FONT_MONO, fill=col)
+            cur_y += 38
+            if cur_y > vy2 - 36:
                 return
-    if int(elapsed * 4) % 2 == 0 and cur_y <= y2 - 36:
-        draw.rectangle([x1 + 24, cur_y, x1 + 40, cur_y + 28], fill=acc_col + (230,))
+    if int(elapsed * 4) % 2 == 0 and cur_y <= vy2 - 32:
+        draw.rectangle([vx1 + 20, cur_y, vx1 + 34, cur_y + 26], fill=(56, 189, 248, 255))
 
 
-def draw_comparison_visual(draw, box, vis, elapsed, dur, acc_col):
+def draw_comparison_visual(overlay, draw, box, vis, elapsed, dur, acc_col):
     x1, y1, x2, y2 = box
     mid = (x1 + x2) // 2
-    gap = 16
+    gap = 20
     pop = ease_out_cubic(elapsed / 0.35)
 
-    draw.rounded_rectangle([x1, y1, mid - gap // 2, y2], radius=22,
-                           fill=(18, 16, 34, 190), outline=(140, 130, 165, 95), width=2)
-    draw.text((x1 + 28, y1 + 32), vis.get("left_title", "PAID"), font=FONT_BADGE, fill=(175, 175, 195, 210))
-    draw.text((x1 + 28, y1 + 95), vis.get("left_val", "$20/mo"), font=FONT_CARD, fill=(195, 130, 145, 225))
-    if pop > 0.4:
-        sx2 = int(lerp(x1 + 24, mid - gap // 2 - 24, min(1.0, (pop - 0.4) / 0.6)))
-        draw.line([(x1 + 24, y1 + 142), (sx2, y1 + 142)], fill=(255, 100, 120, 230), width=6)
+    # Left card (old paid)
+    lbox = (x1, y1, mid - gap // 2, y2)
+    draw_card_frame(draw, lbox, (239, 68, 68), fill_rgb=(255, 248, 248))
+    draw.text((x1 + 28, y1 + 28), vis.get("left_title", "PAID"), font=FONT_BADGE, fill=(185, 28, 28, 220))
+    draw.text((x1 + 28, y1 + 98), vis.get("left_val", "$20/mo"), font=FONT_CARD, fill=(153, 27, 27, 220))
+    if pop > 0.35:
+        sx2 = int(lerp(x1 + 24, mid - gap // 2 - 24, min(1.0, (pop - 0.35) / 0.65)))
+        draw.line([(x1 + 24, y1 + 140), (sx2, y1 + 140)], fill=(239, 68, 68, 240), width=6)
 
+    # Right card (free tier)
     rx1 = mid + gap // 2
-    draw.rounded_rectangle([rx1, y1, x2, y2], radius=22,
-                           fill=(26, 18, 56, 225), outline=acc_col + (220,), width=3)
-    draw.text((rx1 + 28, y1 + 32), vis.get("right_title", "FREE TIER"), font=FONT_BADGE, fill=acc_col + (250,))
-    draw.text((rx1 + 28, y1 + 95), vis.get("right_val", "$0"), font=FONT_CARD, fill=(255, 255, 255, 255))
+    rbox = (rx1, y1, x2, y2)
+    draw_card_frame(draw, rbox, acc_col, fill_rgb=(255, 255, 255))
+    draw.text((rx1 + 28, y1 + 28), vis.get("right_title", "FREE TIER"), font=FONT_BADGE, fill=acc_col + (245,))
+    draw.text((rx1 + 28, y1 + 98), vis.get("right_val", "$0"), font=FONT_CARD, fill=INK_DARK + (255,))
+    paste_icon_badge(overlay, "check", x2 - 58, y1 + 54, (16, 185, 129), badge_size=56, icon_size=30)
 
     bar_w = int(((x2 - rx1) - 56) * pop)
-    draw.rectangle([rx1 + 28, y2 - 42, x2 - 28, y2 - 28], fill=(255, 255, 255, 45))
+    draw.rectangle([rx1 + 28, y2 - 38, x2 - 28, y2 - 24], fill=(226, 232, 240, 255))
     if bar_w > 0:
-        draw.rectangle([rx1 + 28, y2 - 42, rx1 + 28 + bar_w, y2 - 28], fill=(100, 245, 175, 240))
+        draw.rectangle([rx1 + 28, y2 - 38, rx1 + 28 + bar_w, y2 - 24], fill=(16, 185, 129, 255))
+
+    # Wire connector between left & right cards
+    draw.line([(mid - gap // 2, (y1 + y2) // 2), (rx1, (y1 + y2) // 2)], fill=acc_col + (220,), width=4)
 
 
-def draw_ui_steps_visual(draw, box, vis, elapsed, dur, acc_col):
+def draw_ui_steps_visual(overlay, draw, box, vis, elapsed, dur, acc_col):
     x1, y1, x2, y2 = box
-    draw.rounded_rectangle([x1, y1, x2, y2], radius=22, fill=(14, 16, 32, 215), outline=acc_col + (130,), width=2)
-    draw.text((x1 + 28, y1 + 22), vis.get("title", "Quick Setup"), font=FONT_BADGE, fill=acc_col + (235,))
+    draw_card_frame(draw, box, acc_col)
+    draw.text((x1 + 28, y1 + 20), vis.get("title", "Quick Setup"), font=FONT_BADGE, fill=acc_col + (245,))
 
     steps = vis.get("steps", ["Step 1", "Step 2", "Step 3"])[:3]
     active = vis.get("active", min(len(steps) - 1, int(elapsed / max(0.35, dur / len(steps)))))
-    row_h, cur_y = 68, y1 + 72
+    row_h, cur_y = 66, y1 + 66
+
+    # Vertical wire connecting step dots
+    wire_x = x1 + 54
+    draw.line([(wire_x, cur_y + row_h // 2), (wire_x, cur_y + (len(steps) - 1) * (row_h + 14) + row_h // 2)],
+              fill=acc_col + (120,), width=3)
+
     for i, st in enumerate(steps):
         is_act = (i == active)
-        bg = (48, 30, 96, 235) if is_act else (24, 26, 48, 175)
-        ol = acc_col + (235,) if is_act else (255, 255, 255, 35)
-        draw.rounded_rectangle([x1 + 24, cur_y, x2 - 24, cur_y + row_h], radius=14, fill=bg, outline=ol, width=2)
-        col = (255, 255, 255, 255) if is_act else (185, 190, 215, 200)
-        draw.text((x1 + 46, cur_y + 16), st, font=FONT_UI, fill=col)
+        bg = tuple(int(c * 0.10 + 255 * 0.90) for c in acc_col) if is_act else (248, 250, 252)
+        ol = acc_col + (235,) if is_act else (226, 232, 240, 255)
+        draw.rounded_rectangle([x1 + 24, cur_y, x2 - 24, cur_y + row_h], radius=14, fill=bg + (255,), outline=ol, width=2)
+        cy = cur_y + row_h // 2
         if is_act:
-            pulse = 12 + int(4 * math.sin(elapsed * 8.0))
-            cx, cy = x2 - 60, cur_y + row_h // 2
-            draw.ellipse([cx - pulse, cy - pulse, cx + pulse, cy + pulse], outline=(100, 245, 175, 235), width=3)
-            draw.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(100, 245, 175, 255))
+            draw.ellipse([wire_x - 10, cy - 10, wire_x + 10, cy + 10], fill=acc_col + (255,))
+            paste_icon_badge(overlay, "check", x2 - 60, cy, acc_col, badge_size=44, icon_size=24)
+        else:
+            draw.ellipse([wire_x - 7, cy - 7, wire_x + 7, cy + 7], fill=(255, 255, 255, 255), outline=acc_col + (180,), width=2)
+        col = INK_DARK + (255,) if is_act else INK_MUTED + (235,)
+        draw.text((x1 + 82, cur_y + 15), st, font=FONT_UI, fill=col)
         cur_y += row_h + 14
 
 
-def draw_metric_visual(draw, box, vis, elapsed, dur, acc_col):
+def draw_metric_visual(overlay, draw, box, vis, elapsed, dur, acc_col, acc2_col):
     x1, y1, x2, y2 = box
-    draw.rounded_rectangle([x1, y1, x2, y2], radius=22, fill=(16, 14, 38, 195), outline=acc_col + (135,), width=2)
+    draw_card_frame(draw, box, acc_col)
     pop = ease_out_cubic(elapsed / 0.3)
     val = str(vis.get("value", "FREE"))
     lbl = str(vis.get("label", ""))
 
-    cx, cy, r = x2 - 125, (y1 + y2) // 2, 72
-    draw.arc([cx - r, cy - r, cx + r, cy + r], start=0, end=360, fill=(255, 255, 255, 35), width=12)
-    draw.arc([cx - r, cy - r, cx + r, cy + r], start=-90, end=-90 + int(285 * pop), fill=acc_col + (245,), width=12)
+    cx, cy, r = x2 - 125, (y1 + y2) // 2, 74
+    draw.arc([cx - r, cy - r, cx + r, cy + r], start=0, end=360, fill=(226, 232, 240, 255), width=14)
+    draw.arc([cx - r, cy - r, cx + r, cy + r], start=-90, end=-90 + int(295 * pop), fill=acc_col + (255,), width=14)
+    paste_icon_badge(overlay, vis.get("icon", "bolt"), cx, cy, acc2_col, badge_size=68, icon_size=34)
 
-    draw.text((x1 + 34, y1 + 48), val, font=FONT_METRIC, fill=(255, 255, 255, int(255 * pop)))
-    draw.text((x1 + 36, y1 + 195), lbl[:32], font=FONT_BADGE, fill=acc_col + (235,))
+    draw.text((x1 + 36, y1 + 48), val, font=FONT_METRIC, fill=INK_DARK + (int(255 * pop),))
+    draw.text((x1 + 38, y1 + 196), lbl[:32], font=FONT_BADGE, fill=acc_col + (245,))
 
 
 def load_broll_image(src, tmp_dir):
@@ -478,7 +758,7 @@ def load_broll_image(src, tmp_dir):
     if src.startswith("http"):
         cache = os.path.join(tmp_dir, f"broll_{abs(hash(src))}.img")
         if not os.path.exists(cache):
-            req = urllib.request.Request(src, headers={"User-Agent": "ig-studio/3.0"})
+            req = urllib.request.Request(src, headers={"User-Agent": "ig-studio/4.0"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 open(cache, "wb").write(r.read())
         return Image.open(cache).convert("RGBA")
@@ -498,15 +778,19 @@ def draw_broll_visual(overlay, draw, box, img_obj, elapsed, dur, acc_col):
     cy = max(0, (nh - bh) // 2)
     crop = resized.crop((cx, cy, cx + bw, cy + bh))
     mask = Image.new("L", (bw, bh), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, bw, bh], radius=22, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, bw, bh], radius=24, fill=255)
     overlay.paste(crop, (x1, y1), mask)
-    draw.rounded_rectangle([x1, y1, x2, y2], radius=22, outline=acc_col + (175,), width=3)
+    draw.rounded_rectangle([x1, y1, x2, y2], radius=24, outline=acc_col + (215,), width=3)
 
+
+# ---------------------------------------------------------------------------
+# Light Studio Karaoke Captions (Elevated White Card + Vivid Highlight Pill)
+# ---------------------------------------------------------------------------
 
 def draw_karaoke_captions(draw, beat, elapsed, pop, acc_col):
     words = beat["caption"].split()
     if not words:
-        return
+        return 1120
     timings = beat.get("word_timings")
     if not timings or len(timings) != len(words):
         step = beat["dur"] / len(words)
@@ -518,7 +802,7 @@ def draw_karaoke_captions(draw, beat, elapsed, pop, acc_col):
             active_idx = i
             break
 
-    max_w = MAX_TEXT_W - 44
+    max_w = MAX_TEXT_W - 48
     lines, cur_line, cur_w = [], [], 0
     space_w = draw.textbbox((0, 0), " ", font=FONT_CAPTION)[2]
     for idx_w, w in enumerate(words):
@@ -533,32 +817,35 @@ def draw_karaoke_captions(draw, beat, elapsed, pop, acc_col):
     if cur_line:
         lines.append(cur_line)
 
-    cap_y, line_h = 1045, 60
+    cap_y, line_h = 1040, 58
     cap_box_h = len(lines) * line_h + 36
-    draw.rounded_rectangle(
-        [SAFE_LEFT, cap_y - 18, SAFE_RIGHT, cap_y - 18 + cap_box_h],
-        radius=18, fill=(10, 8, 24, int(175 * pop)),
-        outline=acc_col + (int(120 * pop),), width=2,
-    )
+    box = (SAFE_LEFT, cap_y - 18, SAFE_RIGHT, cap_y - 18 + cap_box_h)
+    draw.rounded_rectangle([box[0] + 4, box[1] + 8, box[2] + 4, box[3] + 8], radius=20, fill=(15, 23, 42, int(22 * pop)))
+    draw.rounded_rectangle(box, radius=20, fill=(255, 255, 255, int(248 * pop)), outline=acc_col + (int(150 * pop),), width=3)
 
     cur_y = cap_y
     for line in lines:
-        cur_x = SAFE_LEFT + 22
+        cur_x = SAFE_LEFT + 24
         for idx_w, w, ww in line:
             if idx_w == active_idx:
                 draw.rounded_rectangle(
-                    [cur_x - 8, cur_y - 4, cur_x + ww + 8, cur_y + 50],
-                    radius=10, fill=acc_col + (int(235 * pop),),
+                    [cur_x - 8, cur_y - 3, cur_x + ww + 8, cur_y + 47],
+                    radius=10, fill=acc_col + (int(245 * pop),),
                 )
                 txt_col = (255, 255, 255, int(255 * pop))
             elif idx_w < active_idx:
-                txt_col = (245, 245, 255, int(245 * pop))
+                txt_col = INK_DARK + (int(255 * pop),)
             else:
-                txt_col = (170, 176, 205, int(215 * pop))
+                txt_col = INK_MUTED + (int(225 * pop),)
             draw.text((cur_x, cur_y), w, font=FONT_CAPTION, fill=txt_col)
             cur_x += ww + space_w
         cur_y += line_h
+    return box[3]
 
+
+# ---------------------------------------------------------------------------
+# Main Frame Pipeline
+# ---------------------------------------------------------------------------
 
 def find_beat(beats, t):
     for idx, b in enumerate(beats):
@@ -571,107 +858,106 @@ def blend_mood_colors(beats, t):
     idx, beat = find_beat(beats, t)
     local_t = (t - beat["start"]) / max(0.01, beat["dur"])
     mood = beat.get("mood", "cool")
-    c_top, c_bot, c_acc = MOOD_PALETTES.get(mood, MOOD_PALETTES["cool"])
+    c_top, c_bot, c_acc, c_acc2 = MOOD_PALETTES.get(mood, MOOD_PALETTES["cool"])
     if idx + 1 < len(beats) and local_t > 0.7:
         nxt_mood = beats[idx + 1].get("mood", "cool")
-        nxt_top, nxt_bot, nxt_acc = MOOD_PALETTES.get(nxt_mood, MOOD_PALETTES["cool"])
+        n_top, n_bot, n_acc, n_acc2 = MOOD_PALETTES.get(nxt_mood, MOOD_PALETTES["cool"])
         blend = (local_t - 0.7) / 0.3
         return (
-            lerp_color(c_top, nxt_top, blend),
-            lerp_color(c_bot, nxt_bot, blend),
-            lerp_color(c_acc, nxt_acc, blend),
+            lerp_color(c_top, n_top, blend),
+            lerp_color(c_bot, n_bot, blend),
+            lerp_color(c_acc, n_acc, blend),
+            lerp_color(c_acc2, n_acc2, blend),
         )
-    return c_top, c_bot, c_acc
+    return c_top, c_bot, c_acc, c_acc2
 
 
-def render_frame(frame_idx, beats, total_dur, badge_prefix, particles, broll_cache):
+def render_frame(frame_idx, beats, total_dur, badge_prefix, broll_cache):
     t = frame_idx / FPS
     idx, beat = find_beat(beats, t)
     beat_elapsed = t - beat["start"]
     mood = beat.get("mood", "cool")
 
-    top_col, bot_col, acc_col = blend_mood_colors(beats, t)
-    img = make_gradient_bg(top_col, bot_col)
+    top_col, bot_col, acc_col, acc2_col = blend_mood_colors(beats, t)
+    img = make_bright_bg(top_col, bot_col, acc_col)
 
-    pulse = 0.92 + 0.08 * math.sin(t * 2.4 + idx)
-    glow_size = int(680 * pulse)
-    glow_layer = Image.new("RGBA", (glow_size, glow_size), acc_col + (0,))
-    alpha_scale = 0.14 if mood == "dark" else (0.24 if mood in ("hook", "hero") else 0.18)
+    # Soft bright luminous halo behind stage
+    pulse = 0.94 + 0.06 * math.sin(t * 2.2 + idx)
+    glow_size = int(740 * pulse)
+    glow_layer = Image.new("RGBA", (glow_size, glow_size), acc2_col + (0,))
     mask = GLOW_MASK.resize((glow_size, glow_size), Image.Resampling.BILINEAR)
-    mask = mask.point(lambda p: int(p * alpha_scale))
+    mask = mask.point(lambda p: int(p * 0.16))
     glow_layer.putalpha(mask)
-    gx = 460 - glow_size // 2 + int(25 * math.sin(t * 0.8))
-    gy = 620 - glow_size // 2 + int(20 * math.cos(t * 0.6))
+    gx = 460 - glow_size // 2 + int(22 * math.sin(t * 0.8))
+    gy = 640 - glow_size // 2 + int(18 * math.cos(t * 0.6))
     img.paste(glow_layer, (gx, gy), glow_layer)
 
     overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    grid_shift = int((t * 18) % 90)
-    for gx_line in range(SAFE_LEFT, WIDTH, 90):
-        draw.line([(gx_line, 0), (gx_line, HEIGHT)], fill=(255, 255, 255, 10), width=1)
-    for gy_line in range(grid_shift, HEIGHT, 90):
-        draw.line([(0, gy_line), (WIDTH, gy_line)], fill=(255, 255, 255, 10), width=1)
-
-    speed_mult = 2.2 if mood in ("hook", "rise", "hero") else (0.7 if mood == "flat" else 1.2)
-    for px0, py0, spd, sz, phase in particles:
-        y = (py0 - t * 48.0 * spd * speed_mult) % HEIGHT
-        x = (px0 + math.sin(t * 1.4 + phase) * 18.0) % WIDTH
-        alpha = int(75 + 75 * math.sin(t * 3.0 + phase))
-        draw.ellipse([x - sz, y - sz, x + sz, y + sz], fill=(255, 255, 255, alpha))
-
-    badge = f"{badge_prefix}  //  BEAT {idx + 1:02d}/{len(beats)}"
-    draw.text((SAFE_LEFT, SAFE_TOP + 8), badge, font=FONT_BADGE, fill=acc_col + (225,))
-    draw.line([(SAFE_LEFT, SAFE_TOP + 50), (SAFE_RIGHT, SAFE_TOP + 50)],
-              fill=(255, 255, 255, 55), width=2)
-
     if idx == 0:
         pop = 1.0
-        slide_y = int(10 * math.sin(min(1.0, t * 4.0) * math.pi * 0.5))
+        slide_y = int(8 * math.sin(min(1.0, t * 4.0) * math.pi * 0.5))
     else:
         pop = ease_out_cubic(beat_elapsed / 0.20)
-        slide_y = int(22 * (1.0 - pop))
+        slide_y = int(20 * (1.0 - pop))
     alpha_card = int(255 * pop)
 
-    card_lines = wrap_text(draw, beat["card"], FONT_CARD, MAX_TEXT_W - 28)[:2]
-    card_top_y = 320 + slide_y
-    cur_y = card_top_y
+    # Top header pill inside safe zone (y=244..294)
+    badge = f"{badge_prefix}  //  {idx + 1:02d}/{len(beats):02d}"
+    bw = draw.textbbox((0, 0), badge, font=FONT_BADGE)[2]
+    draw.rounded_rectangle([SAFE_LEFT, SAFE_TOP + 2, SAFE_LEFT + bw + 36, SAFE_TOP + 46],
+                           radius=22, fill=(255, 255, 255, 240), outline=acc_col + (180,), width=2)
+    draw.text((SAFE_LEFT + 18, SAFE_TOP + 10), badge, font=FONT_BADGE, fill=acc_col + (255,))
+    draw.line([(SAFE_LEFT + bw + 44, SAFE_TOP + 24), (SAFE_RIGHT, SAFE_TOP + 24)],
+              fill=acc_col + (85,), width=2)
+
+    # Headline Card + Vector Icon Badge (y=316..515)
+    icon_name = pick_beat_icon(beat)
+    card_top_y = 324 + slide_y
+    paste_icon_badge(overlay, icon_name, SAFE_LEFT + 44, card_top_y + 52, acc_col, badge_size=84, icon_size=44)
+
+    card_lines = wrap_text(draw, beat["card"], FONT_CARD, MAX_TEXT_W - 115)[:2]
+    cur_y = card_top_y + 4
     for line in card_lines:
         h = draw.textbbox((0, 0), line, font=FONT_CARD)[3]
-        draw.text((SAFE_LEFT + 31, cur_y + 4), line, font=FONT_CARD, fill=(0, 0, 0, alpha_card // 2))
-        draw.text((SAFE_LEFT + 28, cur_y), line, font=FONT_CARD, fill=(255, 255, 255, alpha_card))
-        cur_y += h + 10
-    draw.rectangle(
-        [SAFE_LEFT, card_top_y + 6, SAFE_LEFT + 8, max(card_top_y + 70, cur_y - 6)],
-        fill=acc_col + (alpha_card,),
-    )
+        draw.text((SAFE_LEFT + 106, cur_y), line, font=FONT_CARD, fill=INK_DARK + (alpha_card,))
+        cur_y += h + 8
 
+    # Dynamic visual stage (y=558..882)
     vis = infer_visual(beat)
     vtype = vis.get("type", "metric")
-    box = (SAFE_LEFT, 555, SAFE_RIGHT, 875)
+    box = (SAFE_LEFT, 558, SAFE_RIGHT, 882)
     if vtype in ("broll", "image") and broll_cache.get(idx) is not None:
         draw_broll_visual(overlay, draw, box, broll_cache[idx], beat_elapsed, beat["dur"], acc_col)
+    elif vtype == "pipeline":
+        draw_pipeline_visual(overlay, draw, box, vis, beat_elapsed, beat["dur"], acc_col, acc2_col)
     elif vtype == "terminal":
-        draw_terminal_visual(draw, box, vis, beat_elapsed, beat["dur"], acc_col)
+        draw_terminal_visual(overlay, draw, box, vis, beat_elapsed, beat["dur"], acc_col)
     elif vtype == "comparison":
-        draw_comparison_visual(draw, box, vis, beat_elapsed, beat["dur"], acc_col)
+        draw_comparison_visual(overlay, draw, box, vis, beat_elapsed, beat["dur"], acc_col)
     elif vtype == "ui_steps":
-        draw_ui_steps_visual(draw, box, vis, beat_elapsed, beat["dur"], acc_col)
+        draw_ui_steps_visual(overlay, draw, box, vis, beat_elapsed, beat["dur"], acc_col)
     else:
-        draw_metric_visual(draw, box, vis, beat_elapsed, beat["dur"], acc_col)
+        draw_metric_visual(overlay, draw, box, vis, beat_elapsed, beat["dur"], acc_col, acc2_col)
 
-    draw_karaoke_captions(draw, beat, beat_elapsed, pop, acc_col)
+    # Karaoke captions
+    cap_bottom = draw_karaoke_captions(draw, beat, beat_elapsed, pop, acc_col)
 
+    # Tech circuit wires & traveling signal packets connecting the whole layout
+    draw_circuit_wires(draw, t, acc_col, acc2_col, cap_bottom)
+
+    # Bottom safe-zone timeline bar (y=1392)
     prog = min(1.0, t / total_dur)
-    draw.rectangle([SAFE_LEFT, 1395, SAFE_RIGHT, 1403], fill=(255, 255, 255, 45))
+    draw.rounded_rectangle([SAFE_LEFT, 1392, SAFE_RIGHT, 1404], radius=6, fill=(203, 213, 225, 220))
     fill_prog_w = int(MAX_TEXT_W * prog)
-    if fill_prog_w > 0:
-        draw.rectangle([SAFE_LEFT, 1395, SAFE_LEFT + fill_prog_w, 1403], fill=acc_col + (235,))
+    if fill_prog_w > 8:
+        draw.rounded_rectangle([SAFE_LEFT, 1392, SAFE_LEFT + fill_prog_w, 1404], radius=6, fill=acc_col + (255,))
 
     img = Image.alpha_composite(img, overlay)
-    if t > total_dur - 0.6:
-        fade = max(0.0, (total_dur - t) / 0.6)
-        veil = Image.new("RGBA", (WIDTH, HEIGHT), (12, 8, 28, int(170 * (1.0 - fade))))
+    if t > total_dur - 0.5:
+        fade = max(0.0, (total_dur - t) / 0.5)
+        veil = Image.new("RGBA", (WIDTH, HEIGHT), (246, 250, 255, int(160 * (1.0 - fade))))
         img = Image.alpha_composite(img, veil)
 
     return img.convert("RGB").tobytes()
@@ -691,11 +977,10 @@ def render_from_spec(spec_path, output_path=None):
         spec = json.load(fh)
     beats = spec["beats"]
     out_video = output_path or spec["output"]
-    badge_prefix = spec.get("badge_prefix", "DEV TOOLS")
-    voice = spec.get("voice", "en-US-AndrewMultilingualNeural")
-    voice_rate = spec.get("voice_rate", "+8%")
-    music_path = resolve_music_path(spec.get("music", "tech_pulse"))
-    particles = init_particles(seed=spec.get("seed", 42))
+    badge_prefix = spec.get("badge_prefix", "TECH STUDIO")
+    voice = spec.get("voice", "en-US-BrianMultilingualNeural")
+    voice_rate = spec.get("voice_rate", "+2%")
+    music_path = resolve_music_path(spec.get("music", "bright_tech"))
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         broll_cache = {}
@@ -739,13 +1024,12 @@ def render_from_spec(spec_path, output_path=None):
         ]
         proc = subprocess.Popen(v_cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         for frame in range(total_frames):
-            proc.stdin.write(render_frame(frame, beats, total_dur, badge_prefix, particles, broll_cache))
+            proc.stdin.write(render_frame(frame, beats, total_dur, badge_prefix, broll_cache))
         proc.stdin.close()
         stderr = proc.stderr.read().decode("utf-8", errors="replace")
         if proc.wait() != 0:
             raise RuntimeError(f"ffmpeg video failed:\n{stderr}")
 
-        # Build audio mix (Voiceover + SFX + Background Music)
         fade_st = max(0.2, total_dur - 1.2)
         inputs = ["-i", raw_video]
         filters, mix_labels = [], []
@@ -757,12 +1041,12 @@ def render_from_spec(spec_path, output_path=None):
             idx_in += 1
         if sfx_wav:
             inputs += ["-i", sfx_wav]
-            filters.append(f"[{idx_in}:a]volume=0.55[sfx]")
+            filters.append(f"[{idx_in}:a]volume=0.48[sfx]")
             mix_labels.append("[sfx]")
             idx_in += 1
         if music_path:
             inputs += ["-stream_loop", "-1", "-i", music_path]
-            vol = "0.15" if vo_wav else "0.35"
+            vol = "0.14" if vo_wav else "0.35"
             filters.append(f"[{idx_in}:a]volume={vol},afade=t=in:st=0:d=0.4,afade=t=out:st={fade_st:.2f}:d=1.2[bg]")
             mix_labels.append("[bg]")
 
@@ -786,7 +1070,7 @@ def render_from_spec(spec_path, output_path=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Render a Studio Engine v3 Instagram Reel from JSON spec.")
+    ap = argparse.ArgumentParser(description="Render a Light Tech Studio Reel (v4) from JSON spec.")
     ap.add_argument("spec", help="Path to JSON beat specification")
     ap.add_argument("--output", help="Override output MP4 path")
     args = ap.parse_args()
