@@ -21,3 +21,5 @@
 - **2026-12-03 11:30 IST (scheduled)** | **Reel** (Studio v3, 22.2s, BUFFER SCHEDULED) | **Pillar:** Teach / Dev Workflow | **Topic:** Cline VS Code open-source agent + OpenRouter :free models + MCP | **Hook:** `#9 The Steal` | **First line:** "Steal this $0 AI agent in VS Code." | **On-screen:** `STEAL THIS $0 AGENT` | **Buffer Post ID:** `6b0ebdac94f1326fb5a21f2c`
 
 - **2026-12-03 18:00 IST (scheduled)** | **Reel** (Studio v3, 22.2s, BUFFER SCHEDULED) | **Pillar:** Opinion / Update | **Topic:** Gemini CLI personal login deprecation -> use free Google AI Studio API key (250 RPD) | **Hook:** `#10 If This, Then Watch` | **First line:** "If your Gemini CLI broke, watch this fix." | **On-screen:** `GEMINI CLI BROKE?` | **Buffer Post ID:** `6b0ebe237448b6dc98d4f481`
+
+- **2026-12-01 23:11 IST** | **Reel** (Faceless, 43.1s, AUTO) | **Pillar:** Free AI API | **Topic:** Groq LPU free tier inference speed (300 tokens/sec, rate limits) | **Hook:** `#1 Cost Confession` | **First line:** "$20 monthly wasted on slow AI models." | **On-screen:** `$0 FAST` | **Buffer Post ID:** `6b0f06c2beceb189cf7d4234`
