@@ -178,6 +178,7 @@ def main():
 
     os.makedirs(TMP_DIR, exist_ok=True)
     os.makedirs(POSTED_DIR, exist_ok=True)
+    os.makedirs(QUEUE_DIR, exist_ok=True)
 
     queued_files = sorted(f for f in os.listdir(QUEUE_DIR) if f.endswith(".json"))
     source_file = None
