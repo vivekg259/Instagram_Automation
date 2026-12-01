@@ -22,8 +22,8 @@ scripts you rewrite.
 - **Words I would never say out loud:** "game-changer", "revolutionize", "unlock your potential", "delve", "leverage", "in today's fast-paced world"
 - **Do I swear:** no
 - **Emoji in captions:** rarely (1 max, or none)
-- **Face on camera:** faceless (on-screen text cards + motion visuals / screen demos)
-- **Voiceover or to-camera:** faceless (on-screen text + burned-in captions; optional voiceover/audio later)
+- **Face on camera:** faceless (Light Tech Studio v4 locked: bright daylight canvas, PyCairo vector icons, circuit wires/pulses, karaoke captions)
+- **Voiceover or to-camera:** natural neural voiceover (`en-US-BrianMultilingualNeural`, `+2%` pace, SoX mastered) + `bright_tech` background music + SFX
 - **Pace:** 165 wpm (reading/beat pace default)
 
 ## My positions
