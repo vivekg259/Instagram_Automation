@@ -222,7 +222,7 @@ REQUIREMENTS:
 - 'mood' must be one of: hook, cool, dark, rise, flat, hero, loop.
 - Optional per-beat 'visual' object for B-roll/UI mockups: {{"type": "terminal", "title": "...", "lines": ["$ ...", "-> ..."]}}, {{"type": "comparison", "left_title": "...", "left_val": "...", "right_title": "...", "right_val": "..."}}, {{"type": "ui_steps", "title": "...", "steps": ["..."], "active": 1}}, or {{"type": "metric", "value": "$0", "label": "..."}}.
 - Optional 'music': one of "tech_pulse", "chill_lofi", "ambient_deep".
-- 'caption' is a Job A Instagram caption: <=125-char concrete first line with an ask ('Save this...'), short paragraphs containing all 3 search 'keywords', 3 targeted hashtags at the end, 2+ contractions, zero em dashes, zero slop words. Vary caption sentence lengths sharply: at least two sentences of 4-7 words AND two of 16-25 words; put a number or proper noun in most sentences.
+- 'caption' is a Job A Instagram caption: <=125-char concrete first line with an ask ('Save this...'), short paragraphs containing all 3 search 'keywords', 3 targeted hashtags at the end, 2+ contractions, zero em dashes, zero slop words. Vary caption sentence lengths sharply: at least two sentences of 4-7 words AND two of 16-25 words; put a number or proper noun in most sentences. Just before the hashtags, add ONE comment-or-send call to action, e.g. "Send this to a friend paying $20/month" or "Comment your current AI bill".
 {('FIX THIS FROM PREVIOUS ATTEMPT: ' + feedback) if feedback else ''}
 Return ONLY raw valid JSON, no markdown fences and no commentary, with keys:
 topic, pillar, hook_formula, badge_prefix, music, keywords (3 strings), caption, beats (list of {{dur, card, caption, mood, visual}})."""
