@@ -316,7 +316,14 @@ def main():
     post_obj = res.get("data", {}).get("createPost", {})
     if "message" in post_obj:
         raise RuntimeError(f"Buffer createPost error: {post_obj['message']}")
-    post_id = post_obj.get("post", {}).get("id", "unknown")
+    published = post_obj.get("post", {})
+    if published.get("status") == "error" or published.get("error"):
+        err = published.get("error", {}) or {}
+        raise RuntimeError(
+            f"Buffer post {published.get('id')} was rejected: "
+            f"{err.get('message') or err.get('rawError') or published.get('status')}"
+        )
+    post_id = published.get("id", "unknown")
 
     if source_file:
         shutil.move(source_file, os.path.join(POSTED_DIR, os.path.basename(source_file)))
