@@ -25,3 +25,5 @@
 - **2026-12-01 23:11 IST** | **Reel** (Faceless, 43.1s, AUTO) | **Pillar:** Free AI API | **Topic:** Groq LPU free tier inference speed (300 tokens/sec, rate limits) | **Hook:** `#1 Cost Confession` | **First line:** "$20 monthly wasted on slow AI models." | **On-screen:** `$0 FAST` | **Buffer Post ID:** `6b0f06c2beceb189cf7d4234`
 
 - **2026-12-02 00:21 IST** | **Reel** (Light Tech Studio v4, 27.2s, LIVE SAMPLE) | **Pillar:** API/MCP Workflow | **Topic:** Context7 MCP live docs demo (`npx ctx7 setup`, `use context7`) | **First line:** "Most coding assistants guess old APIs because their training data is outdated." | **On-screen:** `CONNECT LIVE DOCS TO AI` | **Buffer Post ID:** `6b0f16dd9c02625c88589d17` | **Live URL:** `https://www.instagram.com/reel/DgaqaYDIZ1x/`
+
+- **2026-12-02 16:37 IST** | **Reel** (Faceless, 47.6s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face Spaces + Gradio API zero-GPU hosting for student web apps | **Hook:** `#4 The Replacement` | **First line:** "Hugging Face replaced your $20 hosting bill." | **On-screen:** `$0 HOSTING` | **Buffer Post ID:** `6b0ffbe436ff560ac7a30412`
