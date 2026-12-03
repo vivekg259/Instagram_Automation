@@ -29,3 +29,5 @@
 - **2026-12-02 16:37 IST** | **Reel** (Faceless, 47.6s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face Spaces + Gradio API zero-GPU hosting for student web apps | **Hook:** `#4 The Replacement` | **First line:** "Hugging Face replaced your $20 hosting bill." | **On-screen:** `$0 HOSTING` | **Buffer Post ID:** `6b0ffbe436ff560ac7a30412`
 
 - **2026-12-03 11:13 IST** | **Reel** (Faceless, 45.3s, AUTO) | **Pillar:** Free AI API | **Topic:** Google Cloud free tier Cloud Run + free PostgreSQL for student backend apps | **Hook:** `#1 Cost Confession` | **First line:** "$20 monthly wasted on backend server hosting." | **On-screen:** `$0 HOSTING` | **Buffer Post ID:** `6b11017ef0f85dd52c5c0b56`
+
+- **2026-12-03 20:45 IST** | **Reel** (Faceless, 46.0s, AUTO) | **Pillar:** Teach / Dev Workflow | **Topic:** Excalidraw AI diagramming free local setup using Ollama and local vision models | **Hook:** `#4 The Replacement` | **First line:** "$0 tool replaced your subscription." | **On-screen:** `$0 EXCALIDRAW AI` | **Buffer Post ID:** `6b1187810486f6e453027093`
