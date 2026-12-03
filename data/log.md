@@ -27,3 +27,5 @@
 - **2026-12-02 00:21 IST** | **Reel** (Light Tech Studio v4, 27.2s, LIVE SAMPLE) | **Pillar:** API/MCP Workflow | **Topic:** Context7 MCP live docs demo (`npx ctx7 setup`, `use context7`) | **First line:** "Most coding assistants guess old APIs because their training data is outdated." | **On-screen:** `CONNECT LIVE DOCS TO AI` | **Buffer Post ID:** `6b0f16dd9c02625c88589d17` | **Live URL:** `https://www.instagram.com/reel/DgaqaYDIZ1x/`
 
 - **2026-12-02 16:37 IST** | **Reel** (Faceless, 47.6s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face Spaces + Gradio API zero-GPU hosting for student web apps | **Hook:** `#4 The Replacement` | **First line:** "Hugging Face replaced your $20 hosting bill." | **On-screen:** `$0 HOSTING` | **Buffer Post ID:** `6b0ffbe436ff560ac7a30412`
+
+- **2026-12-03 11:13 IST** | **Reel** (Faceless, 45.3s, AUTO) | **Pillar:** Free AI API | **Topic:** Google Cloud free tier Cloud Run + free PostgreSQL for student backend apps | **Hook:** `#1 Cost Confession` | **First line:** "$20 monthly wasted on backend server hosting." | **On-screen:** `$0 HOSTING` | **Buffer Post ID:** `6b11017ef0f85dd52c5c0b56`
