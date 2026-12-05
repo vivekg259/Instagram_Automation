@@ -15,6 +15,11 @@ on:
 permissions:
   contents: write
 
+# Never run two Reel jobs at once (avoids duplicate posts + push races).
+concurrency:
+  group: daily-reels-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   publish-reel:
     runs-on: ubuntu-latest
@@ -62,5 +67,6 @@ jobs:
           git add data/log.md queue/ posted/
           if ! git diff --cached --quiet; then
             git commit -m "chore: log automated Instagram Reel [skip ci]"
-            git push
+            git pull --rebase origin main || true
+            git push origin main || { git pull --rebase origin main; git push origin main; }
           fi
