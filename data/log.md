@@ -31,3 +31,5 @@
 - **2026-12-03 11:13 IST** | **Reel** (Faceless, 45.3s, AUTO) | **Pillar:** Free AI API | **Topic:** Google Cloud free tier Cloud Run + free PostgreSQL for student backend apps | **Hook:** `#1 Cost Confession` | **First line:** "$20 monthly wasted on backend server hosting." | **On-screen:** `$0 HOSTING` | **Buffer Post ID:** `6b11017ef0f85dd52c5c0b56`
 
 - **2026-12-03 20:45 IST** | **Reel** (Faceless, 46.0s, AUTO) | **Pillar:** Teach / Dev Workflow | **Topic:** Excalidraw AI diagramming free local setup using Ollama and local vision models | **Hook:** `#4 The Replacement` | **First line:** "$0 tool replaced your subscription." | **On-screen:** `$0 EXCALIDRAW AI` | **Buffer Post ID:** `6b1187810486f6e453027093`
+
+- **2026-12-06 02:02 IST** | **Reel** (Faceless, 43.4s, AUTO) | **Pillar:** Dev Workflow / Free AI Tool | **Topic:** Codeium free tier vs GitHub Copilot $10 subscription | **Hook:** `#20 Permission` | **First line:** "$0 Codeium saves your coding budget." | **On-screen:** `STOP PAYING FOR COPILOT` | **Buffer Post ID:** `6b1474bc6f7991d6c5de1819`
