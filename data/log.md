@@ -37,3 +37,5 @@
 - **2026-12-06 02:09 IST** | **Reel** (Faceless, 38.7s, AUTO) | **Pillar:** Free AI API | **Topic:** OpenRouter free tier API endpoints for DeepSeek R1 and Llama 3.3 70B | **Hook:** `#2 Negative Command` | **First line:** "$0 OpenRouter keys stop your $20 waste." | **On-screen:** `$0 OPENROUTER API` | **Buffer Post ID:** `6b1476718f3fff7d7288579f`
 
 - **2026-12-06 20:16 IST** | **Reel** (Faceless, 34.1s, AUTO) | **Pillar:** Free AI API | **Topic:** Vercel AI SDK free local provider setup with Ollama for zero-cost student dev testing | **Hook:** `#1 Cost Confession` | **First line:** "$20 wasted when you build locally." | **On-screen:** `$0 SDK BILL` | **Buffer Post ID:** `6b15753823c24fcce390babb`
+
+- **2026-12-07 02:13 IST** | **Reel** (Faceless, 28.9s, AUTO) | **Pillar:** Free AI API | **Topic:** Groq LPU free tier API setup for sub-second LLM inference in student apps | **Hook:** `#1 Cost Confession` | **First line:** "$0 Groq API saves your slow app." | **On-screen:** `$0 GROQ SPEED` | **Buffer Post ID:** `6b15c8ce5a62e4e01aea47e5`
