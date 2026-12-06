@@ -35,3 +35,5 @@
 - **2026-12-06 02:02 IST** | **Reel** (Faceless, 43.4s, AUTO) | **Pillar:** Dev Workflow / Free AI Tool | **Topic:** Codeium free tier vs GitHub Copilot $10 subscription | **Hook:** `#20 Permission` | **First line:** "$0 Codeium saves your coding budget." | **On-screen:** `STOP PAYING FOR COPILOT` | **Buffer Post ID:** `6b1474bc6f7991d6c5de1819`
 
 - **2026-12-06 02:09 IST** | **Reel** (Faceless, 38.7s, AUTO) | **Pillar:** Free AI API | **Topic:** OpenRouter free tier API endpoints for DeepSeek R1 and Llama 3.3 70B | **Hook:** `#2 Negative Command` | **First line:** "$0 OpenRouter keys stop your $20 waste." | **On-screen:** `$0 OPENROUTER API` | **Buffer Post ID:** `6b1476718f3fff7d7288579f`
+
+- **2026-12-06 20:16 IST** | **Reel** (Faceless, 34.1s, AUTO) | **Pillar:** Free AI API | **Topic:** Vercel AI SDK free local provider setup with Ollama for zero-cost student dev testing | **Hook:** `#1 Cost Confession` | **First line:** "$20 wasted when you build locally." | **On-screen:** `$0 SDK BILL` | **Buffer Post ID:** `6b15753823c24fcce390babb`
