@@ -39,3 +39,5 @@
 - **2026-12-06 20:16 IST** | **Reel** (Faceless, 34.1s, AUTO) | **Pillar:** Free AI API | **Topic:** Vercel AI SDK free local provider setup with Ollama for zero-cost student dev testing | **Hook:** `#1 Cost Confession` | **First line:** "$20 wasted when you build locally." | **On-screen:** `$0 SDK BILL` | **Buffer Post ID:** `6b15753823c24fcce390babb`
 
 - **2026-12-07 02:13 IST** | **Reel** (Faceless, 28.9s, AUTO) | **Pillar:** Free AI API | **Topic:** Groq LPU free tier API setup for sub-second LLM inference in student apps | **Hook:** `#1 Cost Confession` | **First line:** "$0 Groq API saves your slow app." | **On-screen:** `$0 GROQ SPEED` | **Buffer Post ID:** `6b15c8ce5a62e4e01aea47e5`
+
+- **2026-12-07 23:10 IST** | **Reel** (Faceless, 42.6s, AUTO) | **Pillar:** Free AI API | **Topic:** Cerebras Inference API 1 million free daily tokens for Llama 3.1 70B | **Hook:** `#3 Nobody Tells You` | **First line:** "Cerebras stops your slow $20 LLM bill." | **On-screen:** `CEREBRAS FREE API` | **Buffer Post ID:** `6b16ef6c5606304cbb0a4d3a`
