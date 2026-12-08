@@ -45,3 +45,5 @@
 - **2026-12-08 07:43 IST** | **Reel** (Faceless, 42.8s, AUTO) | **Pillar:** Free AI API | **Topic:** GitHub Models free AI API access with personal access token | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 GitHub tokens save your $20 bill." | **On-screen:** `$0 GITHUB TOKENS` | **Buffer Post ID:** `6b1767c28f7a00e624e4b0d1`
 
 - **2026-12-08 22:48 IST** | **Reel** (Faceless, 30.1s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face Serverless Inference API free tier setup for zero-cost model testing | **Hook:** `#1 Cost Confession` | **First line:** "$0 Hugging Face API saves your wallet." | **On-screen:** `$0 HF API` | **Buffer Post ID:** `6b183bda6ed1baa70c6be078`
+
+- **2026-12-09 05:09 IST** | **Reel** (Faceless, 42.1s, AUTO) | **Pillar:** Free AI API | **Topic:** Cloudflare Workers AI free tier with 10,000 daily neurons for Llama 3 and Whisper | **Hook:** `#4 The Replacement` | **First line:** "$0 Cloudflare API saves your $20 bill." | **On-screen:** `$0 CLOUDFLARE AI` | **Buffer Post ID:** `6b18950db49ffbcc705a03ff`
