@@ -55,3 +55,5 @@
 - **2026-12-11 02:56 IST** | **Reel** (Faceless, 40.5s, AUTO) | **Pillar:** Free AI API | **Topic:** OpenRouter free AI API model access for Llama 3.3, Qwen 2.5, and Gemini Flash | **Hook:** `#14 The Callout` | **First line:** "OpenRouter saves your $20 AI bill." | **On-screen:** `OPENROUTER FREE API` | **Buffer Post ID:** `6b1b18e677b2a2a4c5fe2924`
 
 - **2026-12-11 11:31 IST** | **Reel** (Faceless, 39.6s, AUTO) | **Pillar:** Free AI API | **Topic:** Groq Cloud API free tier for ultra-fast 500 T/s Llama 3.3 inference | **Hook:** `#5 Time Collapse` | **First line:** "$0 Groq API saves your build time!" | **On-screen:** `$0 GROQ API FIX` | **Buffer Post ID:** `6b1b91a004d05f6a73722cac`
+
+- **2026-12-12 03:59 IST** | **Reel** (Faceless, 37.9s, AUTO) | **Pillar:** Free AI API | **Topic:** Cerebras Cloud free API tier with 1,000,000 daily tokens at 1,800 tokens per second for Llama 3 | **Hook:** `#9 The Steal` | **First line:** "Cerebras saves your $20 AI bill." | **On-screen:** `CEREBRAS FREE API` | **Buffer Post ID:** `6b1c793c1b20caaad5027e5a`
