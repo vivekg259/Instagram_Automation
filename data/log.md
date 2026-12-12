@@ -59,3 +59,5 @@
 - **2026-12-12 03:59 IST** | **Reel** (Faceless, 37.9s, AUTO) | **Pillar:** Free AI API | **Topic:** Cerebras Cloud free API tier with 1,000,000 daily tokens at 1,800 tokens per second for Llama 3 | **Hook:** `#9 The Steal` | **First line:** "Cerebras saves your $20 AI bill." | **On-screen:** `CEREBRAS FREE API` | **Buffer Post ID:** `6b1c793c1b20caaad5027e5a`
 
 - **2026-12-12 11:28 IST** | **Reel** (Faceless, 43.5s, AUTO) | **Pillar:** Free AI API | **Topic:** GitHub Models free API tier for DeepSeek R1, GPT-4o mini, and Llama 3.3 | **Hook:** `#3 Nobody Tells You` | **First line:** "$0 GitHub Models save your API budget." | **On-screen:** `$0 GITHUB MODELS` | **Buffer Post ID:** `6b1ce2796424bceeb2fd360b`
+
+- **2026-12-13 02:37 IST** | **Reel** (Faceless, 43.1s, AUTO) | **Pillar:** Free AI Workflows | **Topic:** Ollama local DeepSeek R1 integration with VS Code via Continue.dev for $0 | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 Ollama saves your $20 Copilot bill." | **On-screen:** `$0 OLLAMA COPILOT` | **Buffer Post ID:** `6b1db775669944ad5ff77447`
