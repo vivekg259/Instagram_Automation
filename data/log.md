@@ -61,3 +61,5 @@
 - **2026-12-12 11:28 IST** | **Reel** (Faceless, 43.5s, AUTO) | **Pillar:** Free AI API | **Topic:** GitHub Models free API tier for DeepSeek R1, GPT-4o mini, and Llama 3.3 | **Hook:** `#3 Nobody Tells You` | **First line:** "$0 GitHub Models save your API budget." | **On-screen:** `$0 GITHUB MODELS` | **Buffer Post ID:** `6b1ce2796424bceeb2fd360b`
 
 - **2026-12-13 02:37 IST** | **Reel** (Faceless, 43.1s, AUTO) | **Pillar:** Free AI Workflows | **Topic:** Ollama local DeepSeek R1 integration with VS Code via Continue.dev for $0 | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 Ollama saves your $20 Copilot bill." | **On-screen:** `$0 OLLAMA COPILOT` | **Buffer Post ID:** `6b1db775669944ad5ff77447`
+
+- **2026-12-13 10:07 IST** | **Reel** (Faceless, 39.6s, AUTO) | **Pillar:** Free AI API | **Topic:** Cloudflare Workers AI free daily quota for serverless Llama 3 and Whisper inference | **Hook:** `#4 The Replacement` | **First line:** "$0 Cloudflare saves your $20 bill!" | **On-screen:** `$0 CLOUDFLARE AI` | **Buffer Post ID:** `6b1e2105cc218f1d978360ac`
