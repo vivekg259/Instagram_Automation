@@ -69,3 +69,5 @@
 - **2026-12-14 09:22 IST** | **Reel** (Faceless, 40.3s, AUTO) | **Pillar:** Free AI API | **Topic:** Google AI Studio free Gemini 1.5 Pro API with 1,000,000 token context window | **Hook:** `#2 Negative Command` | **First line:** "$0 Google AI saves your code budget." | **On-screen:** `$0 GOOGLE CONTEXT` | **Buffer Post ID:** `6b1f67f3cc218f1d97e59c90`
 
 - **2026-12-15 05:02 IST** | **Reel** (Faceless, 41.5s, AUTO) | **Pillar:** Free AI API | **Topic:** OpenRouter free tier API key providing $0 access to 20+ free models like DeepSeek R1 and Qwen 2.5 Coder for Cursor and VS Code | **Hook:** `#14 The Callout` | **First line:** "$0 OpenRouter key saves your $20 bill." | **On-screen:** `$0 OPENROUTER KEY` | **Buffer Post ID:** `6b207c97de170f7913b8ea3e`
+
+- **2026-12-15 15:46 IST** | **Reel** (Faceless, 27.0s, AUTO) | **Pillar:** Free AI API | **Topic:** Groq Cloud free API tier with 14,400 daily requests for Llama 3 8B inference at 300 tokens per second | **Hook:** `#4 The Replacement` | **First line:** "$0 Groq API replaces your paid bills." | **On-screen:** `$0 GROQ REPLACES PAID APIS` | **Buffer Post ID:** `6b21136fec93cebd2f2967d8`
