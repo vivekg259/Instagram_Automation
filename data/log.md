@@ -77,3 +77,5 @@
 - **2026-12-16 11:33 IST** | **Reel** (Faceless, 27.4s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face Serverless Inference API free tier providing rate-limited access to open-weight models like Qwen 2.5 and Mistral for developers | **Hook:** `#4 The Replacement` | **First line:** "$0 Hugging Face API replaces your paid bills." | **On-screen:** `$0 HF API` | **Buffer Post ID:** `6b2229c47015302f33207cf2`
 
 - **2026-12-17 02:43 IST** | **Reel** (Faceless, 45.7s, AUTO) | **Pillar:** Free AI API | **Topic:** GitHub Models free tier providing 150 daily requests for GPT-4o and Llama 3.3 with zero credit card | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 GitHub Models stops your $20 waste." | **On-screen:** `$0 GITHUB MODELS` | **Buffer Post ID:** `6b22ff0895c98ae7d49e04e6`
+
+- **2026-12-17 23:30 IST** | **Reel** (Faceless, 34.3s, AUTO) | **Pillar:** Free AI API | **Topic:** Together AI free tier offering $25 in free API credits for developers and students | **Hook:** `#4 The Replacement` | **First line:** "$25 Together AI credits save your budget." | **On-screen:** `$25 TOGETHER AI` | **Buffer Post ID:** `6b24233cd03bb74d1f142cdd`
