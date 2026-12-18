@@ -81,3 +81,5 @@
 - **2026-12-17 23:30 IST** | **Reel** (Faceless, 34.3s, AUTO) | **Pillar:** Free AI API | **Topic:** Together AI free tier offering $25 in free API credits for developers and students | **Hook:** `#4 The Replacement` | **First line:** "$25 Together AI credits save your budget." | **On-screen:** `$25 TOGETHER AI` | **Buffer Post ID:** `6b24233cd03bb74d1f142cdd`
 
 - **2026-12-18 17:11 IST** | **Reel** (Faceless, 43.7s, AUTO) | **Pillar:** Free AI API | **Topic:** SambaNova Cloud free API key providing Llama 3.3 70B inference at 1,000 tokens per second for $0 | **Hook:** `#20 Permission` | **First line:** "$0 SambaNova saves your $20 bill." | **On-screen:** `$0 SAMBANOVA KEY` | **Buffer Post ID:** `6b251bc2170ef80f0f1bf8ef`
+
+- **2026-12-18 23:31 IST** | **Reel** (Faceless, 42.9s, AUTO) | **Pillar:** Free AI API | **Topic:** Cloudflare Workers AI free tier providing 10,000 free daily Neurons for DeepSeek R1 and Llama 3.1 inference | **Hook:** `#2 Negative Command` | **First line:** "$0 Cloudflare key saves your dev cash." | **On-screen:** `STOP PAYING FOR APIS` | **Buffer Post ID:** `6b2574e22b182f5020b9d19f`
