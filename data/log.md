@@ -85,3 +85,5 @@
 - **2026-12-18 23:31 IST** | **Reel** (Faceless, 42.9s, AUTO) | **Pillar:** Free AI API | **Topic:** Cloudflare Workers AI free tier providing 10,000 free daily Neurons for DeepSeek R1 and Llama 3.1 inference | **Hook:** `#2 Negative Command` | **First line:** "$0 Cloudflare key saves your dev cash." | **On-screen:** `STOP PAYING FOR APIS` | **Buffer Post ID:** `6b2574e22b182f5020b9d19f`
 
 - **2026-12-19 16:33 IST** | **Reel** (Faceless, 41.3s, AUTO) | **Pillar:** Free AI API | **Topic:** OpenRouter free tier API key offering access to 20+ open-weight LLMs like DeepSeek R1 and Qwen 2.5 with zero credit card | **Hook:** `#9 The Steal` | **First line:** "$0 OpenRouter key saves your dev budget." | **On-screen:** `$0 OPENROUTER KEY` | **Buffer Post ID:** `6b266477d0c4ec9f2a5616d8`
+
+- **2026-12-19 22:44 IST** | **Reel** (Faceless, 44.5s, AUTO) | **Pillar:** Free AI API | **Topic:** Groq Cloud API free tier providing 14,400 daily requests for Llama 3.3 70B at 500 tokens per second for $0 | **Hook:** `#1 Cost Confession` | **First line:** "$0 Groq API saves your dev budget." | **On-screen:** `$0 GROQ API KEY` | **Buffer Post ID:** `6b26bb67c7a6e541bdd8ae75`
