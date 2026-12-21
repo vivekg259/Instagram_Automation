@@ -93,3 +93,5 @@
 - **2026-12-20 22:55 IST** | **Reel** (Faceless, 41.5s, AUTO) | **Pillar:** Free AI Tools | **Topic:** GitHub Copilot free tier offering 2,000 code completions and 50 chat prompts per month in VS Code for $0 | **Hook:** `#14 The Callout` | **First line:** "$0 Copilot stops your $10 waste." | **On-screen:** `$0 COPILOT PLAN` | **Buffer Post ID:** `6b280f8f1ade8fa540aed0ed`
 
 - **2026-12-21 19:06 IST** | **Reel** (Faceless, 39.0s, AUTO) | **Pillar:** Free AI API | **Topic:** Cerebras Cloud free tier providing 1,000,000 free daily tokens for Llama 3.3 70B at 2,000 tokens per second for $0 | **Hook:** `#17 Head To Head` | **First line:** "$0 Cerebras beats your $20 bill." | **On-screen:** `CEREBRAS BEATS OPENAI` | **Buffer Post ID:** `6b292b5b36fe7bcd7ca570a6`
+
+- **2026-12-22 02:41 IST** | **Reel** (Faceless, 42.4s, AUTO) | **Pillar:** Free AI API | **Topic:** Mistral Codestral free API tier with Continue extension in VS Code as a $0 Cursor alternative | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 Mistral API fixes your dev bill." | **On-screen:** `$0 MISTRAL API KEY` | **Buffer Post ID:** `6b2995dfbbee64b4564baa58`
