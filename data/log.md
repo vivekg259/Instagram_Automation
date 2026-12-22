@@ -95,3 +95,5 @@
 - **2026-12-21 19:06 IST** | **Reel** (Faceless, 39.0s, AUTO) | **Pillar:** Free AI API | **Topic:** Cerebras Cloud free tier providing 1,000,000 free daily tokens for Llama 3.3 70B at 2,000 tokens per second for $0 | **Hook:** `#17 Head To Head` | **First line:** "$0 Cerebras beats your $20 bill." | **On-screen:** `CEREBRAS BEATS OPENAI` | **Buffer Post ID:** `6b292b5b36fe7bcd7ca570a6`
 
 - **2026-12-22 02:41 IST** | **Reel** (Faceless, 42.4s, AUTO) | **Pillar:** Free AI API | **Topic:** Mistral Codestral free API tier with Continue extension in VS Code as a $0 Cursor alternative | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 Mistral API fixes your dev bill." | **On-screen:** `$0 MISTRAL API KEY` | **Buffer Post ID:** `6b2995dfbbee64b4564baa58`
+
+- **2026-12-22 18:37 IST** | **Reel** (Faceless, 39.8s, AUTO) | **Pillar:** Free AI Tools | **Topic:** DuckDuckGo MCP Server for free real-time web search in Claude Desktop | **Hook:** `#20 Permission` | **First line:** "$0 Claude search saves your cash." | **On-screen:** `$0 CLAUDE SEARCH` | **Buffer Post ID:** `6b2a76147e85aa5318d7b041`
