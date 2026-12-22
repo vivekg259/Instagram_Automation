@@ -97,3 +97,5 @@
 - **2026-12-22 02:41 IST** | **Reel** (Faceless, 42.4s, AUTO) | **Pillar:** Free AI API | **Topic:** Mistral Codestral free API tier with Continue extension in VS Code as a $0 Cursor alternative | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 Mistral API fixes your dev bill." | **On-screen:** `$0 MISTRAL API KEY` | **Buffer Post ID:** `6b2995dfbbee64b4564baa58`
 
 - **2026-12-22 18:37 IST** | **Reel** (Faceless, 39.8s, AUTO) | **Pillar:** Free AI Tools | **Topic:** DuckDuckGo MCP Server for free real-time web search in Claude Desktop | **Hook:** `#20 Permission` | **First line:** "$0 Claude search saves your cash." | **On-screen:** `$0 CLAUDE SEARCH` | **Buffer Post ID:** `6b2a76147e85aa5318d7b041`
+
+- **2026-12-23 00:57 IST** | **Reel** (Faceless, 41.8s, AUTO) | **Pillar:** Free AI API | **Topic:** SambaNova Cloud free API tier offering DeepSeek R1 and Llama 3.3 70B at 300 tokens per second for $0 with no credit card | **Hook:** `#2 Negative Command` | **First line:** "$0 SambaNova key stops your bill." | **On-screen:** `$0 SAMBANOVA KEY` | **Buffer Post ID:** `6b2acf0f8eb991d92971fc8b`
