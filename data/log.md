@@ -105,3 +105,5 @@
 - **2026-12-24 00:37 IST** | **Reel** (Faceless, 39.9s, AUTO) | **Pillar:** Free AI API | **Topic:** Together AI free tier offering 100K daily tokens for Llama 3 8B at $0 with no credit card required | **Hook:** `#1 Cost Confession` | **First line:** "$0 Together API cost shocked your budget." | **On-screen:** `$0 TOGETHER` | **Buffer Post ID:** `6b2c1bdecb9def60e7ab3188`
 
 - **2026-12-24 18:23 IST** | **Reel** (Faceless, 40.4s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face Serverless Inference API free tier offering free access to open-source models like Llama 3 8B and Qwen at $0 with an API token | **Hook:** `#1 Cost Confession` | **First line:** "$0 HF key saves your API bill." | **On-screen:** `$0 HF API` | **Buffer Post ID:** `6b2d15a3fbf01ead7312ca90`
+
+- **2026-12-25 00:23 IST** | **Reel** (Faceless, 40.9s, AUTO) | **Pillar:** Free AI API | **Topic:** Cloudflare Workers AI free tier offering 10000 free neurons daily for Llama 3 inference at $0 | **Hook:** `#4 The Replacement` | **First line:** "$0 Cloudflare fixes your API bill." | **On-screen:** `$0 CLOUDFLARE AI` | **Buffer Post ID:** `6b2d6a0e61e424a9f8b01c3d`
