@@ -121,3 +121,5 @@
 - **2026-12-27 23:40 IST** | **Reel** (Faceless, 40.5s, AUTO) | **Pillar:** Free AI API | **Topic:** SambaNova Cloud free API tier offering 1000+ tokens/sec speed for Llama 3.3 70B and DeepSeek R1 at $0 without credit card setup | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 SambaNova key saves your dev budget." | **On-screen:** `$0 SAMBANOVA API` | **Buffer Post ID:** `6b31546d65381f754b4df2a8`
 
 - **2026-12-28 20:24 IST** | **Reel** (Faceless, 40.6s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face Serverless Inference API free token setup for running Qwen 2.5 and DeepSeek models at $0 | **Hook:** `#9 The Steal` | **First line:** "$0 Hugging Face keys save your code." | **On-screen:** `$0 HF API KEY` | **Buffer Post ID:** `6b3278389b9383d4d1256c19`
+
+- **2026-12-29 04:09 IST** | **Reel** (Faceless, 36.4s, AUTO) | **Pillar:** Free AI API | **Topic:** Together AI free API tier offering $0 access to Llama 3.1 and Qwen models with zero credit card setup | **Hook:** `#20 Permission` | **First line:** "Your $25 Together AI credit stops your bills." | **On-screen:** `$0 TOGETHER` | **Buffer Post ID:** `6b32e51d1d477da4c74b2dc8`
