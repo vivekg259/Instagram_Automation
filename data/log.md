@@ -125,3 +125,5 @@
 - **2026-12-29 04:09 IST** | **Reel** (Faceless, 36.4s, AUTO) | **Pillar:** Free AI API | **Topic:** Together AI free API tier offering $0 access to Llama 3.1 and Qwen models with zero credit card setup | **Hook:** `#20 Permission` | **First line:** "Your $25 Together AI credit stops your bills." | **On-screen:** `$0 TOGETHER` | **Buffer Post ID:** `6b32e51d1d477da4c74b2dc8`
 
 - **2026-12-29 19:33 IST** | **Reel** (Faceless, 26.8s, AUTO) | **Pillar:** Free AI API | **Topic:** OpenAI Swarm free multi-agent framework setup for local agent workflows at $0 | **Hook:** `#2 Negative Command` | **First line:** "$0 Swarm stops your agent bills." | **On-screen:** `STOP PAYING` | **Buffer Post ID:** `6b33bdb7ee76f8b08ef82b46`
+
+- **2026-12-30 01:36 IST** | **Reel** (Faceless, 42.4s, AUTO) | **Pillar:** Free AI API | **Topic:** GitHub Models free API tier providing $0 access to GPT-4o and Llama 3.3 with personal access tokens | **Hook:** `#4 The Replacement` | **First line:** "$0 GitHub tokens replace your AI bill." | **On-screen:** `$0 GITHUB TOKENS` | **Buffer Post ID:** `6b3412c4816c717eb748d1d7`
