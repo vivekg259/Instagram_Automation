@@ -123,3 +123,5 @@
 - **2026-12-28 20:24 IST** | **Reel** (Faceless, 40.6s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face Serverless Inference API free token setup for running Qwen 2.5 and DeepSeek models at $0 | **Hook:** `#9 The Steal` | **First line:** "$0 Hugging Face keys save your code." | **On-screen:** `$0 HF API KEY` | **Buffer Post ID:** `6b3278389b9383d4d1256c19`
 
 - **2026-12-29 04:09 IST** | **Reel** (Faceless, 36.4s, AUTO) | **Pillar:** Free AI API | **Topic:** Together AI free API tier offering $0 access to Llama 3.1 and Qwen models with zero credit card setup | **Hook:** `#20 Permission` | **First line:** "Your $25 Together AI credit stops your bills." | **On-screen:** `$0 TOGETHER` | **Buffer Post ID:** `6b32e51d1d477da4c74b2dc8`
+
+- **2026-12-29 19:33 IST** | **Reel** (Faceless, 26.8s, AUTO) | **Pillar:** Free AI API | **Topic:** OpenAI Swarm free multi-agent framework setup for local agent workflows at $0 | **Hook:** `#2 Negative Command` | **First line:** "$0 Swarm stops your agent bills." | **On-screen:** `STOP PAYING` | **Buffer Post ID:** `6b33bdb7ee76f8b08ef82b46`
