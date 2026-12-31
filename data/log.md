@@ -131,3 +131,5 @@
 - **2026-12-30 18:47 IST** | **Reel** (Faceless, 42.0s, AUTO) | **Pillar:** Free AI API | **Topic:** Cloudflare Workers AI free tier offering 10,000 free neurons daily for Llama 3 and Whisper without credit card | **Hook:** `#7 Wrong Way, Right Way` | **First line:** "$0 Cloudflare key stops your AI bill." | **On-screen:** `$0 CLOUDFLARE AI` | **Buffer Post ID:** `6b35045b1ce30ac4b7e76e17`
 
 - **2026-12-31 19:02 IST** | **Reel** (Faceless, 43.5s, AUTO) | **Pillar:** Free AI API | **Topic:** Cerebras AI free API tier providing 2,100 tokens/sec Llama 3.3 70B at $0 without credit card | **Hook:** `#14 The Callout` | **First line:** "$0 Cerebras keys save your dev budget." | **On-screen:** `$0 CEREBRAS API` | **Buffer Post ID:** `6b3659555871fb99d5dff241`
+
+- **2027-01-01 01:31 IST** | **Reel** (Faceless, 43.0s, AUTO) | **Pillar:** Free AI API | **Topic:** Groq API free tier providing 500 tokens/sec for Llama 3.3 70B and Whisper Large v3 at $0 without credit card | **Hook:** `#3 Nobody Tells You` | **First line:** "$0 Groq keys stop your slow code." | **On-screen:** `$0 GROQ API KEY` | **Buffer Post ID:** `6b36b4a62d966fc1e35f9a46`
