@@ -137,3 +137,5 @@
 - **2027-01-01 19:29 IST** | **Reel** (Faceless, 28.2s, AUTO) | **Pillar:** Free AI API | **Topic:** Mistral AI free la Plateforme tier offering $0 access to Mistral Small and Codestral models with zero credit card setup | **Hook:** `#4 The Replacement` | **First line:** "$0 Mistral keys replace your AI bills." | **On-screen:** `$0 MISTRAL REPLACES` | **Buffer Post ID:** `6b37b14485d68a419c38e2f6`
 
 - **2027-01-02 01:30 IST** | **Reel** (Faceless, 44.1s, AUTO) | **Pillar:** Free AI API | **Topic:** OpenRouter free models API offering $0 access to DeepSeek R1 and Gemini 2.0 Flash without a credit card | **Hook:** `#10 If This, Then Watch` | **First line:** "$0 OpenRouter keys fix your AI budget." | **On-screen:** `$0 OPENROUTER KEYS` | **Buffer Post ID:** `6b3805c07dc5efb27369e6fb`
+
+- **2027-01-02 18:11 IST** | **Reel** (Faceless, 41.1s, AUTO) | **Pillar:** Free AI API | **Topic:** Hugging Face free Serverless Inference API tokens replacing paid VS Code AI assistants | **Hook:** `#20 Permission` | **First line:** "$0 Hugging Face tokens save your code." | **On-screen:** `$0 HUGGING FACE KEYS` | **Buffer Post ID:** `6b38f0725871fb99d5fcbe98`
